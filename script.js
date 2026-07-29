@@ -199,7 +199,7 @@ function openFicha(model) {
 
 function openWhatsApp(model) {
   const message = `Hola, necesito cotizar el modelo ${model.modelo} (${model.codigo}).`;
-  const url = `https://wa.me/573001234567?text=${encodeURIComponent(message)}`;
+  const url = `https://wa.me/593987750099?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
