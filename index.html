@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leviton SPD Selector</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">L</div>
+          <div>
+            <h1>Leviton SPD</h1>
+            <p>Selector premium</p>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="Buscar modelo o código" />
+        </div>
+
+        <div class="filter-group">
+          <label>
+            <span>Tipo</span>
+            <select id="tipoFilter"></select>
+          </label>
+          <label>
+            <span>Sistema</span>
+            <select id="sistemaFilter"></select>
+          </label>
+          <label>
+            <span>Voltaje</span>
+            <select id="voltajeFilter"></select>
+          </label>
+          <label>
+            <span>Aplicación</span>
+            <select id="aplicacionFilter"></select>
+          </label>
+          <label>
+            <span>Serie</span>
+            <select id="serieFilter"></select>
+          </label>
+        </div>
+
+        <div class="sidebar-card">
+          <p>Compatibles</p>
+          <div id="resultsCount" class="results-count">0</div>
+          <button id="quoteButton" class="primary-btn">Solicitar cotización</button>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Selector profesional</p>
+            <h2>Protección contra sobretensiones Leviton</h2>
+            <p class="subtext">Catálogo en tiempo real desde modelos.json.</p>
+          </div>
+          <div class="pill">Modo local</div>
+        </header>
+
+        <section class="hero-card" id="heroCard">
+          <div class="hero-copy">
+            <p class="hero-badge">Producto recomendado</p>
+            <h3 id="heroTitle">Selecciona un modelo</h3>
+            <p id="heroSubtitle">El producto más alineado con tus filtros aparecerá aquí.</p>
+            <div class="hero-actions">
+              <button id="heroFicha" class="primary-btn">Ver ficha técnica</button>
+              <button id="heroWhatsapp" class="secondary-btn">Cotizar por WhatsApp</button>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img id="heroImage" alt="Producto recomendado" />
+          </div>
+        </section>
+
+        <section class="kpis" aria-label="Indicadores clave">
+          <article class="kpi-card">
+            <p>Total de modelos</p>
+            <strong id="kpiTotal">0</strong>
+          </article>
+          <article class="kpi-card">
+            <p>En inventario</p>
+            <strong id="kpiInventory">0</strong>
+          </article>
+          <article class="kpi-card">
+            <p>Compatibles</p>
+            <strong id="kpiFiltered">0</strong>
+          </article>
+          <article class="kpi-card">
+            <p>Voltajes</p>
+            <strong id="kpiVoltage">-</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Modelos compatibles</h3>
+              <span id="filterSummary">Sin filtros activos</span>
+            </div>
+            <div id="modelList" class="model-list"></div>
+          </div>
+
+          <div class="panel detail-panel">
+            <div id="detailContent" class="detail-content"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="modelos.json"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
