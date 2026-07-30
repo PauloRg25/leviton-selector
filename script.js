@@ -24,8 +24,7 @@ const elements = {
   heroSubtitle: document.getElementById("heroSubtitle"),
   heroImage: document.getElementById("heroImage"),
   heroFicha: document.getElementById("heroFicha"),
-  heroWhatsapp: document.getElementById("heroWhatsapp"),
-  quoteButton: document.getElementById("quoteButton")
+  heroWhatsapp: document.getElementById("heroWhatsapp")
 };
 
 function getActiveFilters() {
@@ -78,13 +77,21 @@ function ensureSelection(items) {
   }
 }
 
+function sameVariantFamily(baseModel, candidate) {
+  if (!baseModel || !candidate) return false;
+  return baseModel.tipo === candidate.tipo &&
+    baseModel.sistema === candidate.sistema &&
+    baseModel.voltaje === candidate.voltaje &&
+    baseModel.aplicacion === candidate.aplicacion;
+}
+
 function renderModelList() {
   state.filtered = filteredModels();
   ensureSelection(state.filtered);
 
-  elements.resultsCount.textContent = state.filtered.length;
-  elements.kpiFiltered.textContent = state.filtered.length;
-  elements.filterSummary.textContent = state.filtered.length ? "Mostrando modelos compatibles" : "Sin resultados";
+  elements.resultsCount.textContent = 0;
+  elements.kpiFiltered.textContent = 0;
+  elements.filterSummary.textContent = state.filtered.length ? "0 variantes disponibles" : "Sin resultados";
 
   if (!state.filtered.length) {
     elements.modelList.innerHTML = '<div class="empty-state"><h3>No hay resultados</h3><p>Ajusta los filtros para ver otros modelos.</p></div>';
@@ -92,7 +99,14 @@ function renderModelList() {
     return;
   }
 
-  elements.modelList.innerHTML = state.filtered.map((model) => `
+  const recommended = state.filtered.find((item) => item.id === state.selectedId) || state.filtered[0];
+  const variants = state.filtered.filter((item) => sameVariantFamily(recommended, item));
+
+  elements.resultsCount.textContent = variants.length;
+  elements.kpiFiltered.textContent = variants.length;
+  elements.filterSummary.textContent = `${variants.length} variante${variants.length === 1 ? "" : "s"} disponible${variants.length === 1 ? "" : "s"}`;
+
+  elements.modelList.innerHTML = variants.map((model) => `
     <article class="model-card ${model.id === state.selectedId ? "active" : ""}" data-id="${model.id}">
       <h4>${model.modelo}</h4>
       <div class="model-meta">
@@ -215,11 +229,6 @@ function bindEvents() {
   });
 
   elements.heroWhatsapp.addEventListener("click", () => {
-    const model = state.filtered.find((item) => item.id === state.selectedId) || state.filtered[0];
-    if (model) openWhatsApp(model);
-  });
-
-  elements.quoteButton.addEventListener("click", () => {
     const model = state.filtered.find((item) => item.id === state.selectedId) || state.filtered[0];
     if (model) openWhatsApp(model);
   });

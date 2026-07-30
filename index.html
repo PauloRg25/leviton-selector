@@ -45,9 +45,8 @@
         </div>
 
         <div class="sidebar-card">
-          <p>Compatibles</p>
+          <p>Variantes</p>
           <div id="resultsCount" class="results-count">0</div>
-          <button id="quoteButton" class="primary-btn">Solicitar cotización</button>
         </div>
       </aside>
 
@@ -86,7 +85,7 @@
             <strong id="kpiInventory">0</strong>
           </article>
           <article class="kpi-card">
-            <p>Compatibles</p>
+            <p>Variantes</p>
             <strong id="kpiFiltered">0</strong>
           </article>
           <article class="kpi-card">
@@ -98,8 +97,8 @@
         <section class="content-grid">
           <div class="panel">
             <div class="panel-head">
-              <h3>Modelos compatibles</h3>
-              <span id="filterSummary">Sin filtros activos</span>
+              <h3>Variantes disponibles</h3>
+              <span id="filterSummary">Aquí se mostrarán únicamente las variantes del modelo seleccionado.</span>
             </div>
             <div id="modelList" class="model-list"></div>
           </div>
@@ -110,8 +109,13 @@
         </section>
       </main>
     </div>
+    
+<script src="modelos.json"></script>
+<script src="script.js"></script>
 
-    <script src="modelos.json"></script>
-    <script src="script.js"></script>
-  </body>
+<footer class="footer-credit">
+    Desarrollado por <strong>Paulo Román</strong>
+</footer>
+
+</body>
 </html>
