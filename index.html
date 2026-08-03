@@ -7,21 +7,31 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <header class="app-header">
+      <div class="header-brand" aria-label="Leviton">
+        <span class="logo-wordmark">LEVITON</span>
+        <span class="logo-subtitle">SPD Configurator</span>
+      </div>
+
+      <div class="header-search" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <path d="M10.5 3a7.5 7.5 0 1 1 0 15a7.5 7.5 0 0 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11a5.5 5.5 0 0 0 0-11Zm10.21 13.79a1 1 0 0 1 0 1.42a1 1 0 0 1-1.42 0l-3.17-3.17a1 1 0 0 1 1.42-1.42l3.17 3.17Z"/>
+          </svg>
+        </span>
+        <input id="searchInput" type="text" placeholder="Buscar por código, referencia o descripción" />
+        <button id="searchButton" class="primary-btn" type="button">Buscar</button>
+      </div>
+    </header>
+
     <div class="app-shell">
       <aside class="sidebar">
-        <div class="brand">
-          <div class="brand-mark">L</div>
-          <div>
-            <h1>Leviton SPD</h1>
-            <p>Selector premium</p>
-          </div>
+        <div class="sidebar-title">
+          <h1>Configurador de Protectores contra Sobretensión (SPD)</h1>
+          <p>Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.</p>
         </div>
 
-        <div class="search-box">
-          <input id="searchInput" type="text" placeholder="Buscar modelo o código" />
-        </div>
-
-        <div class="filter-group">
+        <div class="filter-group" aria-label="Filtros técnicos">
           <label>
             <span>Tipo</span>
             <select id="tipoFilter"></select>
@@ -45,34 +55,16 @@
         </div>
 
         <div class="sidebar-card">
-          <p>Variantes</p>
+          <p>Variantes compatibles</p>
           <div id="resultsCount" class="results-count">0</div>
         </div>
       </aside>
 
       <main class="main-panel">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">Selector profesional</p>
-            <h2>Protección contra sobretensiones Leviton</h2>
-            <p class="subtext">Catálogo en tiempo real desde modelos.json.</p>
-          </div>
-          <div class="pill">Modo local</div>
-        </header>
-
-        <section class="hero-card" id="heroCard">
-          <div class="hero-copy">
-            <p class="hero-badge">Producto recomendado</p>
-            <h3 id="heroTitle">Selecciona un modelo</h3>
-            <p id="heroSubtitle">El producto más alineado con tus filtros aparecerá aquí.</p>
-            <div class="hero-actions">
-              <button id="heroFicha" class="primary-btn">Ver ficha técnica</button>
-              <button id="heroWhatsapp" class="secondary-btn">Cotizar por WhatsApp</button>
-            </div>
-          </div>
-          <div class="hero-media">
-            <img id="heroImage" alt="Producto recomendado" />
-          </div>
+        <section id="initialState" class="initial-state" aria-live="polite">
+          <span class="logo-wordmark">LEVITON</span>
+          <h2>Configurador de Protectores contra Sobretensión (SPD)</h2>
+          <p>Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.</p>
         </section>
 
         <section class="kpis" aria-label="Indicadores clave">
@@ -81,7 +73,7 @@
             <strong id="kpiTotal">0</strong>
           </article>
           <article class="kpi-card">
-            <p>En inventario</p>
+            <p>Disponibles en stock</p>
             <strong id="kpiInventory">0</strong>
           </article>
           <article class="kpi-card">
@@ -89,7 +81,7 @@
             <strong id="kpiFiltered">0</strong>
           </article>
           <article class="kpi-card">
-            <p>Voltajes</p>
+            <p>Voltaje de referencia</p>
             <strong id="kpiVoltage">-</strong>
           </article>
         </section>
@@ -97,25 +89,39 @@
         <section class="content-grid">
           <div class="panel">
             <div class="panel-head">
-              <h3>Variantes disponibles</h3>
-              <span id="filterSummary">Aquí se mostrarán únicamente las variantes del modelo seleccionado.</span>
+              <h3>Resultados de selección</h3>
+              <span id="filterSummary">Seleccione las características del sistema para visualizar el protector contra sobretensión recomendado.</span>
             </div>
             <div id="modelList" class="model-list"></div>
           </div>
 
           <div class="panel detail-panel">
+            <section class="hero-card" id="heroCard">
+              <div class="hero-copy">
+                <p class="hero-badge">Producto recomendado</p>
+                <h3 id="heroTitle">Sin selección</h3>
+                <p id="heroSubtitle">Complete filtros o busque por código, referencia o descripción.</p>
+                <div class="hero-actions">
+                  <button id="heroFicha" class="primary-btn" type="button">Descargar ficha técnica</button>
+                  <button id="heroWhatsapp" class="secondary-btn" type="button">Cotizar por WhatsApp</button>
+                </div>
+              </div>
+              <div class="hero-media">
+                <img id="heroImage" alt="Producto recomendado" />
+              </div>
+            </section>
+
             <div id="detailContent" class="detail-content"></div>
           </div>
         </section>
       </main>
     </div>
-    
-<script src="modelos.json"></script>
-<script src="script.js"></script>
 
-<footer class="footer-credit">
-    Desarrollado por <strong>Paulo Román</strong>
-</footer>
+    <script src="modelos.json"></script>
+    <script src="script.js"></script>
 
-</body>
+    <footer class="footer-credit">
+      Desarrollado por <strong>Paulo Román</strong>
+    </footer>
+  </body>
 </html>
