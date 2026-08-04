@@ -1,142 +1,155 @@
-/* 1. Configuracion */
-const LOCATION_COLUMNS = {
-  "Tablero Principal": "Tablero Principal",
-  "Tablero Secundario": "Tablero Secundario",
-  "Circuito Ramal": "Circuito Ramal"
+/* =====================================================
+   1. CONFIGURACIÓN
+===================================================== */
+const CONFIG = {
+  dataFiles: {
+    models: "modelos.json",
+    decisionMatrix: "matrizDecision.json"
+  },
+  locationMatrixColumns: {
+    "Tablero Principal": "Tablero Principal",
+    "Tablero Secundario": "Tablero Secundario",
+    "Circuito Ramal": "Circuito Ramal"
+  },
+  alternativeFlags: ["R", "P", "B", "M", "X"],
+  uiIds: {
+    searchInput: "searchInput",
+    searchButton: "searchButton",
+    locationSelect: "locationSelect",
+    systemSelect: "systemSelect",
+    voltageSelect: "voltageSelect",
+    knowsImaxSelect: "knowsImaxSelect",
+    imaxSelect: "imaxSelect",
+    resultsCount: "resultsCount",
+    modelList: "modelList",
+    detailContent: "detailContent",
+    filterSummary: "filterSummary",
+    kpiTotal: "kpiTotal",
+    kpiInventory: "kpiInventory",
+    kpiFiltered: "kpiFiltered",
+    kpiVoltage: "kpiVoltage",
+    heroTitle: "heroTitle",
+    heroSubtitle: "heroSubtitle",
+    heroImage: "heroImage",
+    heroFicha: "heroFicha",
+    heroWhatsapp: "heroWhatsapp",
+    initialState: "initialState"
+  },
+  placeholderImage: "assets/images/R2120-B.jpg"
 };
 
-const ALT_SERIES = ["R", "P", "B", "M", "X"];
-
-const IMAGE_PLACEHOLDER = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0f1e36"/><stop offset="1" stop-color="#1b2f52"/></linearGradient></defs><rect width="900" height="620" fill="url(#g)"/><rect x="70" y="70" width="760" height="480" rx="30" fill="#ffffff" opacity="0.08"/><text x="450" y="280" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">LEVITON</text><text x="450" y="340" text-anchor="middle" fill="#cfd8e3" font-family="Segoe UI, Arial, sans-serif" font-size="24">Imagen no disponible</text></svg>`)}`;
-
-/* 2. Estado */
-const state = {
+/* =====================================================
+   2. ESTADO GLOBAL
+===================================================== */
+const State = {
   models: [],
   rules: [],
-  modelsBySerie: new Map(),
-  modelLookupCache: new Map(),
-  selection: {
-    sistema: "",
-    voltaje: "",
-    ubicacion: "",
-    conoceImax: "",
-    imax: ""
-  }
+  currentRule: null,
+  currentModel: null,
+  alternativeModels: [],
+  filters: {
+    electricalSystem: "",
+    voltageLevel: "",
+    installationLocation: "",
+    knowsImax: "",
+    requestedImax: ""
+  },
+  indexes: {
+    modelsBySeriesAndElectrical: new Map(),
+    imageByModel: new Map()
+  },
+  ui: {}
 };
 
-const elements = {
-  searchInput: document.getElementById("searchInput"),
-  searchButton: document.getElementById("searchButton"),
-  tipo: document.getElementById("tipoFilter"),
-  sistema: document.getElementById("sistemaFilter"),
-  voltaje: document.getElementById("voltajeFilter"),
-  aplicacion: document.getElementById("aplicacionFilter"),
-  serie: document.getElementById("serieFilter"),
-  resultsCount: document.getElementById("resultsCount"),
-  modelList: document.getElementById("modelList"),
-  detailContent: document.getElementById("detailContent"),
-  filterSummary: document.getElementById("filterSummary"),
-  kpiTotal: document.getElementById("kpiTotal"),
-  kpiInventory: document.getElementById("kpiInventory"),
-  kpiFiltered: document.getElementById("kpiFiltered"),
-  kpiVoltage: document.getElementById("kpiVoltage"),
-  heroTitle: document.getElementById("heroTitle"),
-  heroSubtitle: document.getElementById("heroSubtitle"),
-  heroImage: document.getElementById("heroImage"),
-  heroFicha: document.getElementById("heroFicha"),
-  heroWhatsapp: document.getElementById("heroWhatsapp"),
-  initialState: document.getElementById("initialState")
-};
-
-const imageResolutionCache = new Map();
-
-let currentResult = null;
-
-/* 3. Carga de datos */
-async function loadJson(path) {
-  const response = await fetch(path, { cache: "no-store" });
+/* =====================================================
+   3. CARGA DE DATOS
+===================================================== */
+async function loadModels() {
+  const response = await fetch(CONFIG.dataFiles.models, { cache: "no-store" });
   if (!response.ok) {
-    throw new Error(`No se pudo cargar ${path}`);
+    throw new Error("No se pudo cargar modelos.json");
   }
-  return response.json();
+
+  const models = await response.json();
+  return Array.isArray(models) ? models : [];
 }
 
-function normalizeRules(rawRules) {
+async function loadDecisionMatrix() {
+  const response = await fetch(CONFIG.dataFiles.decisionMatrix, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error("No se pudo cargar matrizDecision.json");
+  }
+
+  const rawRules = await response.json();
+  if (!Array.isArray(rawRules)) {
+    return [];
+  }
+
   return rawRules.map((rule) => {
-    const normalized = {};
+    const normalizedRule = {};
     Object.keys(rule).forEach((key) => {
-      normalized[key.trim()] = rule[key];
+      normalizedRule[String(key).trim()] = rule[key];
     });
-    return normalized;
+    return normalizedRule;
   });
 }
 
-function buildModelIndexes() {
-  const bySerie = new Map();
-  state.models.forEach((model) => {
-    const serie = model["Serie"];
-    if (!bySerie.has(serie)) {
-      bySerie.set(serie, []);
-    }
-    bySerie.get(serie).push(model);
-  });
+async function loadData() {
+  const [models, rules] = await Promise.all([
+    loadModels(),
+    loadDecisionMatrix()
+  ]);
 
-  state.modelsBySerie = bySerie;
-  state.modelLookupCache = new Map();
+  State.models = models;
+  State.rules = rules;
+  buildModelIndexes();
 }
 
-/* 4. Utilidades */
-function safeText(value) {
+/* =====================================================
+   4. UTILIDADES
+===================================================== */
+function textOrDash(value) {
   return value === null || value === undefined || value === "" ? "-" : String(value);
 }
 
-function toNumber(value) {
-  if (value === null || value === undefined || value === "") return null;
-  const n = Number(value);
-  return Number.isFinite(n) ? n : null;
+function numericOrNull(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+
+  const numberValue = Number(value);
+  return Number.isFinite(numberValue) ? numberValue : null;
 }
 
-function getTrimmedRuleValue(rule, keyName) {
-  const key = Object.keys(rule).find((k) => k.trim() === keyName);
-  return key ? rule[key] : undefined;
-}
-
-function parseImaxNumbers(imaxText) {
-  return String(imaxText || "")
-    .replace(/,/g, ".")
-    .match(/\d+(?:\.\d+)?/g)
-    ?.map((n) => Number(n))
-    .filter((n) => Number.isFinite(n)) || [];
-}
-
-function toDriveDirectUrl(value) {
-  const fileMatch = String(value).match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+function normalizeDriveUrl(urlValue) {
+  const urlText = String(urlValue || "");
+  const fileMatch = urlText.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
   if (fileMatch) {
     return `https://drive.google.com/uc?export=view&id=${fileMatch[1]}`;
   }
 
-  const idMatch = String(value).match(/[?&]id=([^&]+)/i);
+  const idMatch = urlText.match(/[?&]id=([^&]+)/i);
   if (idMatch) {
     return `https://drive.google.com/uc?export=view&id=${idMatch[1]}`;
   }
 
-  return String(value);
+  return urlText;
 }
 
-function getImageColumnValue(model) {
-  return model?.["Imagen"] || model?.["Imágen"] || model?.["imagen"] || "";
+function getModelImageValue(modelRecord) {
+  return modelRecord?.Imagen || modelRecord?.Imágen || modelRecord?.imagen || "";
 }
 
-function buildImageCandidates(model) {
+function buildImageCandidates(modelRecord) {
   const candidates = [];
-  const imageValue = getImageColumnValue(model);
+  const imageFieldValue = getModelImageValue(modelRecord);
 
-  if (imageValue) {
-    candidates.push(toDriveDirectUrl(imageValue));
-    candidates.push(String(imageValue));
+  if (imageFieldValue) {
+    candidates.push(normalizeDriveUrl(imageFieldValue));
+    candidates.push(String(imageFieldValue));
   }
 
-  const modelName = model?.["Modelo"];
+  const modelName = modelRecord?.Modelo;
   if (modelName) {
     candidates.push(`assets/images/${modelName}.jpg`);
     candidates.push(`assets/images/${modelName}.webp`);
@@ -147,171 +160,261 @@ function buildImageCandidates(model) {
   return [...new Set(candidates.filter(Boolean))];
 }
 
-function canLoadImage(url) {
+function imageExists(url) {
   return new Promise((resolve) => {
-    const img = new Image();
-    const done = (ok) => {
-      img.onload = null;
-      img.onerror = null;
-      resolve(ok);
+    const tempImage = new Image();
+    const finish = (exists) => {
+      tempImage.onload = null;
+      tempImage.onerror = null;
+      resolve(exists);
     };
 
-    img.onload = () => done(true);
-    img.onerror = () => done(false);
-    img.src = url;
+    tempImage.onload = () => finish(true);
+    tempImage.onerror = () => finish(false);
+    tempImage.src = url;
   });
 }
 
-async function resolveImageUrl(model) {
-  if (!model) return IMAGE_PLACEHOLDER;
-
-  const cacheKey = safeText(model["Modelo"] || model["COD. LMY"]);
-  if (imageResolutionCache.has(cacheKey)) {
-    return imageResolutionCache.get(cacheKey);
+async function resolveImageForModel(modelRecord) {
+  if (!modelRecord) {
+    return CONFIG.placeholderImage;
   }
 
-  const candidates = buildImageCandidates(model);
-  for (const candidate of candidates) {
-    // Validate image availability before assigning it to the final UI element.
-    if (await canLoadImage(candidate)) {
-      imageResolutionCache.set(cacheKey, candidate);
+  const modelKey = textOrDash(modelRecord.Modelo || modelRecord["COD. LMY"]);
+  if (State.indexes.imageByModel.has(modelKey)) {
+    return State.indexes.imageByModel.get(modelKey);
+  }
+
+  const imageCandidates = buildImageCandidates(modelRecord);
+  for (const candidate of imageCandidates) {
+    if (await imageExists(candidate)) {
+      State.indexes.imageByModel.set(modelKey, candidate);
       return candidate;
     }
   }
 
-  imageResolutionCache.set(cacheKey, IMAGE_PLACEHOLDER);
-  return IMAGE_PLACEHOLDER;
+  State.indexes.imageByModel.set(modelKey, CONFIG.placeholderImage);
+  return CONFIG.placeholderImage;
 }
 
-function assignResolvedImage(target, model) {
-  if (!target) return;
-  target.src = IMAGE_PLACEHOLDER;
-  resolveImageUrl(model).then((url) => {
-    target.src = url;
-  }).catch(() => {
-    target.src = IMAGE_PLACEHOLDER;
-  });
-}
-
-/* 5. Construccion de filtros */
-function setSelectOptions(select, values, placeholder) {
-  const options = [`<option value="">${placeholder}</option>`]
-    .concat(values.map((value) => `<option value="${value}">${value}</option>`));
-  select.innerHTML = options.join("");
-}
-
-function setupFlowLabels() {
-  const labels = document.querySelectorAll(".filter-group label span");
-  if (labels[0]) labels[0].textContent = "Ubicación";
-  if (labels[1]) labels[1].textContent = "Sistema";
-  if (labels[2]) labels[2].textContent = "Voltaje";
-  if (labels[3]) labels[3].textContent = "¿Conoce Imax?";
-  if (labels[4]) labels[4].textContent = "Imax solicitado";
-
-  if (elements.searchInput) {
-    elements.searchInput.value = "";
-    elements.searchInput.disabled = true;
-    elements.searchInput.placeholder = "Búsqueda deshabilitada en este flujo";
-  }
-  if (elements.searchButton) {
-    elements.searchButton.disabled = true;
-  }
-}
-
-function updateKpis() {
-  elements.kpiTotal.textContent = state.models.length;
-  elements.kpiInventory.textContent = state.models.filter((model) => String(model["Estado"]).toLowerCase() === "activo").length;
-}
-
-function updateKpiVoltage(model) {
-  elements.kpiVoltage.textContent = safeText(model?.["Voltaje"]);
-}
-
-function buildFlowControls() {
-  setSelectOptions(elements.tipo, Object.keys(LOCATION_COLUMNS), "Seleccione ubicación");
-  setSelectOptions(elements.sistema, [...new Set(state.rules.map((r) => r["Sistema"]))].filter(Boolean).sort(), "Seleccione sistema");
-  setSelectOptions(elements.voltaje, [], "Seleccione voltaje");
-  setSelectOptions(elements.aplicacion, ["Sí", "No"], "¿Conoce Imax?");
-  setSelectOptions(elements.serie, [], "Seleccione Imax");
-
-  elements.voltaje.disabled = true;
-  elements.aplicacion.disabled = true;
-  elements.serie.disabled = true;
-  elements.serie.closest("label").style.display = "none";
-}
-
-function updateVoltageOptions() {
-  const { sistema } = state.selection;
-  const voltajes = [...new Set(
-    state.rules
-      .filter((r) => !sistema || r["Sistema"] === sistema)
-      .map((r) => r["Voltaje"])
-  )].filter(Boolean).sort();
-
-  setSelectOptions(elements.voltaje, voltajes, "Seleccione voltaje");
-  elements.voltaje.disabled = !sistema;
-}
-
-function updateConoceImaxAvailability() {
-  const ready = state.selection.sistema && state.selection.voltaje && state.selection.ubicacion;
-  elements.aplicacion.disabled = !ready;
-  if (!ready) {
-    elements.aplicacion.value = "";
-    state.selection.conoceImax = "";
-  }
-}
-
-function updateImaxOptions() {
-  if (state.selection.conoceImax !== "Sí") {
-    elements.serie.value = "";
-    state.selection.imax = "";
-    elements.serie.disabled = true;
-    elements.serie.closest("label").style.display = "none";
+function applyImageWithFallback(imgElement, modelRecord) {
+  if (!imgElement) {
     return;
   }
 
-  const locationColumn = getActiveLocationColumn();
-  const imaxValues = [...new Set(
-    state.rules
+  imgElement.src = CONFIG.placeholderImage;
+  resolveImageForModel(modelRecord)
+    .then((resolvedSource) => {
+      imgElement.src = resolvedSource;
+    })
+    .catch(() => {
+      imgElement.src = CONFIG.placeholderImage;
+    });
+}
+
+function parseImaxValues(modelRecord) {
+  return String(modelRecord?.["Imax - Corriente Máxima de Descarga (kA)"] || "")
+    .replace(/,/g, ".")
+    .match(/\d+(?:\.\d+)?/g)
+    ?.map((item) => Number(item))
+    .filter((item) => Number.isFinite(item)) || [];
+}
+
+function buildModelIndexes() {
+  const groupedModels = new Map();
+
+  State.models.forEach((modelRecord) => {
+    const seriesCode = modelRecord.Serie;
+    const electricalSystem = modelRecord.Sistema;
+    const voltageLevel = modelRecord.Voltaje;
+    const indexKey = `${seriesCode}|${electricalSystem}|${voltageLevel}`;
+
+    if (!groupedModels.has(indexKey)) {
+      groupedModels.set(indexKey, []);
+    }
+
+    groupedModels.get(indexKey).push(modelRecord);
+  });
+
+  State.indexes.modelsBySeriesAndElectrical = groupedModels;
+  State.indexes.imageByModel = new Map();
+}
+
+function getUiRefs() {
+  return {
+    searchInput: document.getElementById(CONFIG.uiIds.searchInput),
+    searchButton: document.getElementById(CONFIG.uiIds.searchButton),
+    locationSelect: document.getElementById(CONFIG.uiIds.locationSelect),
+    systemSelect: document.getElementById(CONFIG.uiIds.systemSelect),
+    voltageSelect: document.getElementById(CONFIG.uiIds.voltageSelect),
+    knowsImaxSelect: document.getElementById(CONFIG.uiIds.knowsImaxSelect),
+    imaxSelect: document.getElementById(CONFIG.uiIds.imaxSelect),
+    resultsCount: document.getElementById(CONFIG.uiIds.resultsCount),
+    modelList: document.getElementById(CONFIG.uiIds.modelList),
+    detailContent: document.getElementById(CONFIG.uiIds.detailContent),
+    filterSummary: document.getElementById(CONFIG.uiIds.filterSummary),
+    kpiTotal: document.getElementById(CONFIG.uiIds.kpiTotal),
+    kpiInventory: document.getElementById(CONFIG.uiIds.kpiInventory),
+    kpiFiltered: document.getElementById(CONFIG.uiIds.kpiFiltered),
+    kpiVoltage: document.getElementById(CONFIG.uiIds.kpiVoltage),
+    heroTitle: document.getElementById(CONFIG.uiIds.heroTitle),
+    heroSubtitle: document.getElementById(CONFIG.uiIds.heroSubtitle),
+    heroImage: document.getElementById(CONFIG.uiIds.heroImage),
+    heroFicha: document.getElementById(CONFIG.uiIds.heroFicha),
+    heroWhatsapp: document.getElementById(CONFIG.uiIds.heroWhatsapp),
+    initialState: document.getElementById(CONFIG.uiIds.initialState)
+  };
+}
+
+function setSelectOptions(selectElement, values, placeholderText) {
+  const optionsMarkup = [`<option value="">${placeholderText}</option>`]
+    .concat(values.map((value) => `<option value="${value}">${value}</option>`))
+    .join("");
+
+  selectElement.innerHTML = optionsMarkup;
+}
+
+function clearCurrentSelection() {
+  State.currentRule = null;
+  State.currentModel = null;
+  State.alternativeModels = [];
+}
+
+/* =====================================================
+   5. FILTROS
+===================================================== */
+function configureFilterLabels() {
+  const filterLabelTexts = document.querySelectorAll(".filter-group label span");
+  if (filterLabelTexts[0]) filterLabelTexts[0].textContent = "Ubicación";
+  if (filterLabelTexts[1]) filterLabelTexts[1].textContent = "Sistema";
+  if (filterLabelTexts[2]) filterLabelTexts[2].textContent = "Voltaje";
+  if (filterLabelTexts[3]) filterLabelTexts[3].textContent = "¿Conoce Imax?";
+  if (filterLabelTexts[4]) filterLabelTexts[4].textContent = "Imax solicitado";
+}
+
+function disableLegacySearchControls() {
+  if (State.ui.searchInput) {
+    State.ui.searchInput.value = "";
+    State.ui.searchInput.disabled = true;
+    State.ui.searchInput.placeholder = "Búsqueda deshabilitada en este flujo";
+  }
+
+  if (State.ui.searchButton) {
+    State.ui.searchButton.disabled = true;
+  }
+}
+
+function buildFilters() {
+  configureFilterLabels();
+  disableLegacySearchControls();
+
+  setSelectOptions(
+    State.ui.locationSelect,
+    Object.keys(CONFIG.locationMatrixColumns),
+    "Seleccione ubicación"
+  );
+
+  const electricalSystems = [...new Set(State.rules.map((rule) => rule.Sistema))]
+    .filter(Boolean)
+    .sort();
+
+  setSelectOptions(
+    State.ui.systemSelect,
+    electricalSystems,
+    "Seleccione sistema"
+  );
+
+  setSelectOptions(State.ui.voltageSelect, [], "Seleccione voltaje");
+  setSelectOptions(State.ui.knowsImaxSelect, ["Sí", "No"], "¿Conoce Imax?");
+  setSelectOptions(State.ui.imaxSelect, [], "Seleccione Imax");
+
+  State.ui.voltageSelect.disabled = true;
+  State.ui.knowsImaxSelect.disabled = true;
+  State.ui.imaxSelect.disabled = true;
+  State.ui.imaxSelect.closest("label").style.display = "none";
+}
+
+function refreshVoltageFilter() {
+  const selectedSystem = State.filters.electricalSystem;
+  const voltageOptions = [...new Set(
+    State.rules
+      .filter((rule) => !selectedSystem || rule.Sistema === selectedSystem)
+      .map((rule) => rule.Voltaje)
+  )]
+    .filter(Boolean)
+    .sort();
+
+  setSelectOptions(State.ui.voltageSelect, voltageOptions, "Seleccione voltaje");
+  State.ui.voltageSelect.disabled = !selectedSystem;
+}
+
+function refreshKnowsImaxFilterState() {
+  const isReady =
+    Boolean(State.filters.electricalSystem) &&
+    Boolean(State.filters.voltageLevel) &&
+    Boolean(State.filters.installationLocation);
+
+  State.ui.knowsImaxSelect.disabled = !isReady;
+  if (!isReady) {
+    State.ui.knowsImaxSelect.value = "";
+    State.filters.knowsImax = "";
+  }
+}
+
+function refreshImaxFilter() {
+  if (State.filters.knowsImax !== "Sí") {
+    State.ui.imaxSelect.value = "";
+    State.ui.imaxSelect.disabled = true;
+    State.ui.imaxSelect.closest("label").style.display = "none";
+    State.filters.requestedImax = "";
+    return;
+  }
+
+  const selectedLocation = State.filters.installationLocation;
+  const matrixColumn = CONFIG.locationMatrixColumns[selectedLocation] || "";
+
+  const imaxOptions = [...new Set(
+    State.rules
       .filter((rule) => {
-        const ruleLocation = toNumber(getTrimmedRuleValue(rule, locationColumn));
-        return rule["Sistema"] === state.selection.sistema &&
-          rule["Voltaje"] === state.selection.voltaje &&
+        const locationFlag = numericOrNull(rule[matrixColumn]);
+        return rule.Sistema === State.filters.electricalSystem &&
+          rule.Voltaje === State.filters.voltageLevel &&
           rule["¿Conoce Imax?"] === "Sí" &&
-          ruleLocation === 1;
+          locationFlag === 1;
       })
-      .map((rule) => rule["Imax solicitado"])
-      .filter((value) => value !== null && value !== undefined)
-      .map((value) => String(value))
+      .map((rule) => String(rule["Imax solicitado"]))
+      .filter((value) => value !== "null" && value !== "undefined")
   )].sort((a, b) => Number(a) - Number(b));
 
-  setSelectOptions(elements.serie, imaxValues, "Seleccione Imax");
-  elements.serie.disabled = false;
-  elements.serie.closest("label").style.display = "";
+  setSelectOptions(State.ui.imaxSelect, imaxOptions, "Seleccione Imax");
+  State.ui.imaxSelect.disabled = false;
+  State.ui.imaxSelect.closest("label").style.display = "";
 }
 
-/* 6. Motor de decision */
-function getActiveLocationColumn() {
-  return LOCATION_COLUMNS[state.selection.ubicacion] || "";
-}
+/* =====================================================
+   6. MOTOR DE DECISIÓN
+===================================================== */
+function findMatchingRule() {
+  const matrixColumn = CONFIG.locationMatrixColumns[State.filters.installationLocation] || "";
+  if (!matrixColumn) {
+    return null;
+  }
 
-function findRule() {
-  const locationColumn = getActiveLocationColumn();
-  if (!locationColumn) return null;
+  const requiredImax = State.filters.knowsImax === "Sí" ? State.filters.requestedImax : "";
 
-  const requiredImax = state.selection.conoceImax === "Sí" ? state.selection.imax : "";
-
-  return state.rules.find((rule) => {
-    const locationFlag = toNumber(getTrimmedRuleValue(rule, locationColumn));
-    const sameBase =
-      rule["Sistema"] === state.selection.sistema &&
-      rule["Voltaje"] === state.selection.voltaje &&
-      rule["¿Conoce Imax?"] === state.selection.conoceImax &&
+  return State.rules.find((rule) => {
+    const locationFlag = numericOrNull(rule[matrixColumn]);
+    const sameScenario =
+      rule.Sistema === State.filters.electricalSystem &&
+      rule.Voltaje === State.filters.voltageLevel &&
+      rule["¿Conoce Imax?"] === State.filters.knowsImax &&
       locationFlag === 1;
 
-    if (!sameBase) return false;
+    if (!sameScenario) {
+      return false;
+    }
 
-    if (state.selection.conoceImax === "Sí") {
+    if (State.filters.knowsImax === "Sí") {
       return String(rule["Imax solicitado"]) === String(requiredImax);
     }
 
@@ -319,363 +422,396 @@ function findRule() {
   }) || null;
 }
 
-function pickCompatibleModel(rule) {
-  return pickModelForSeries(rule, rule["Serie Recomendada"]);
-}
+function resolveModelForSeries(ruleRecord, seriesCode) {
+  const indexKey = `${seriesCode}|${ruleRecord.Sistema}|${ruleRecord.Voltaje}`;
+  const compatiblePool = State.indexes.modelsBySeriesAndElectrical.get(indexKey) || [];
 
-function pickModelForSeries(rule, serie) {
-  const cacheKey = [
-    serie,
-    rule["Sistema"],
-    rule["Voltaje"],
-    rule["¿Conoce Imax?"],
-    String(rule["Imax solicitado"] ?? "")
-  ].join("|");
-
-  if (state.modelLookupCache.has(cacheKey)) {
-    return state.modelLookupCache.get(cacheKey);
-  }
-
-  const serieModels = state.modelsBySerie.get(serie) || [];
-  const sameElectrical = serieModels.filter((model) =>
-    model["Serie"] === serie &&
-    model["Sistema"] === rule["Sistema"] &&
-    model["Voltaje"] === rule["Voltaje"]
-  );
-
-  if (!sameElectrical.length) {
-    state.modelLookupCache.set(cacheKey, null);
+  if (!compatiblePool.length) {
     return null;
   }
 
-  if (rule["¿Conoce Imax?"] === "Sí") {
-    const requested = toNumber(rule["Imax solicitado"]);
-    const exact = sameElectrical.find((model) => {
-      const values = parseImaxNumbers(model["Imax - Corriente Máxima de Descarga (kA)"]);
-      return requested !== null && values.some((v) => v === requested);
+  if (ruleRecord["¿Conoce Imax?"] === "Sí") {
+    const requestedImax = numericOrNull(ruleRecord["Imax solicitado"]);
+
+    const exactMatch = compatiblePool.find((modelRecord) => {
+      const imaxValues = parseImaxValues(modelRecord);
+      return requestedImax !== null && imaxValues.some((value) => value === requestedImax);
     });
-    if (exact) {
-      state.modelLookupCache.set(cacheKey, exact);
-      return exact;
+
+    if (exactMatch) {
+      return exactMatch;
     }
 
-    const compatible = sameElectrical.find((model) => {
-      const values = parseImaxNumbers(model["Imax - Corriente Máxima de Descarga (kA)"]);
-      const maxValue = values.length ? Math.max(...values) : null;
-      return requested !== null && maxValue !== null && requested <= maxValue;
+    const nearestCompatible = compatiblePool.find((modelRecord) => {
+      const imaxValues = parseImaxValues(modelRecord);
+      const maxValue = imaxValues.length ? Math.max(...imaxValues) : null;
+      return requestedImax !== null && maxValue !== null && requestedImax <= maxValue;
     });
-    if (compatible) {
-      state.modelLookupCache.set(cacheKey, compatible);
-      return compatible;
+
+    if (nearestCompatible) {
+      return nearestCompatible;
     }
   }
 
-  state.modelLookupCache.set(cacheKey, sameElectrical[0]);
-  return sameElectrical[0];
+  return compatiblePool[0];
 }
 
-function getAlternativeSeries(rule) {
-  return ALT_SERIES.filter((serie) => toNumber(rule[serie]) === 1);
+function resolveAlternativeModels(ruleRecord) {
+  return CONFIG.alternativeFlags
+    .filter((seriesCode) => numericOrNull(ruleRecord[seriesCode]) === 1)
+    .map((seriesCode) => ({
+      seriesCode,
+      modelRecord: resolveModelForSeries(ruleRecord, seriesCode)
+    }));
 }
 
-function evaluateSelection() {
-  const hasBaseSelection = state.selection.sistema && state.selection.voltaje && state.selection.ubicacion && state.selection.conoceImax;
-  const requiresImax = state.selection.conoceImax === "Sí";
+function executeDecisionFlow() {
+  const hasBaseSelection =
+    Boolean(State.filters.electricalSystem) &&
+    Boolean(State.filters.voltageLevel) &&
+    Boolean(State.filters.installationLocation) &&
+    Boolean(State.filters.knowsImax);
 
-  if (!hasBaseSelection || (requiresImax && !state.selection.imax)) {
-    currentResult = null;
-    renderEmptyState();
+  const requiresImax = State.filters.knowsImax === "Sí";
+
+  if (!hasBaseSelection || (requiresImax && !State.filters.requestedImax)) {
+    clearCurrentSelection();
+    renderEmpty();
     return;
   }
 
-  const rule = findRule();
-  if (!rule) {
-    currentResult = null;
-    renderNoMatchState();
+  const ruleRecord = findMatchingRule();
+  if (!ruleRecord) {
+    clearCurrentSelection();
+    renderNoResults();
     return;
   }
 
-  const model = pickCompatibleModel(rule);
-  if (!model) {
-    currentResult = null;
-    renderNoMatchState();
+  const recommendedSeries = ruleRecord["Serie Recomendada"];
+  const recommendedModel = resolveModelForSeries(ruleRecord, recommendedSeries);
+
+  if (!recommendedModel) {
+    clearCurrentSelection();
+    renderNoResults();
     return;
   }
 
-  renderRecommendation(rule, model);
+  State.currentRule = ruleRecord;
+  State.currentModel = recommendedModel;
+  State.alternativeModels = resolveAlternativeModels(ruleRecord);
+
+  renderRecommendation();
 }
 
-/* 7. Render */
-function renderEmptyState() {
-  elements.initialState.style.display = "";
-  elements.resultsCount.textContent = 0;
-  elements.kpiFiltered.textContent = 0;
-  elements.kpiVoltage.textContent = "-";
-  elements.filterSummary.textContent = "Seleccione las características del sistema para visualizar el protector contra sobretensión recomendado.";
+/* =====================================================
+   7. RENDER
+===================================================== */
+function renderKPIs() {
+  const activeModels = State.models.filter((modelRecord) =>
+    String(modelRecord.Estado || "").toLowerCase() === "activo"
+  ).length;
 
-  elements.modelList.innerHTML = '<div class="empty-state"><h3>Sin recomendación</h3><p>Seleccione Sistema, Voltaje, Ubicación y condición de Imax para continuar.</p></div>';
-  elements.detailContent.innerHTML = '<div class="empty-state"><h3>Sin selección</h3><p>Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.</p></div>';
-
-  elements.heroTitle.textContent = "Sin selección";
-  elements.heroSubtitle.textContent = "Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.";
-  elements.heroImage.removeAttribute("src");
-  elements.heroImage.style.display = "none";
-  elements.heroFicha.style.display = "none";
-  elements.heroWhatsapp.style.display = "none";
+  State.ui.kpiTotal.textContent = String(State.models.length);
+  State.ui.kpiInventory.textContent = String(activeModels);
+  State.ui.kpiFiltered.textContent = State.currentModel ? "1" : "0";
+  State.ui.kpiVoltage.textContent = State.currentModel ? textOrDash(State.currentModel.Voltaje) : "-";
 }
 
-function renderNoMatchState() {
-  elements.initialState.style.display = "";
-  elements.resultsCount.textContent = 0;
-  elements.kpiFiltered.textContent = 0;
-  elements.kpiVoltage.textContent = "-";
-  elements.filterSummary.textContent = "No existe una recomendación en la Matriz de Decisión para la combinación seleccionada.";
+function renderEmpty() {
+  State.ui.initialState.style.display = "";
+  State.ui.resultsCount.textContent = "0";
+  State.ui.filterSummary.textContent = "Seleccione las características del sistema para visualizar el protector contra sobretensión recomendado.";
 
-  elements.modelList.innerHTML = '<div class="empty-state"><h3>Sin recomendación</h3><p>No existe una regla compatible en la Matriz de Decisión.</p></div>';
-  elements.detailContent.innerHTML = '<div class="empty-state"><h3>Sin coincidencias</h3><p>No se encontró una configuración válida para esta combinación.</p></div>';
+  State.ui.modelList.innerHTML = '<div class="empty-state"><h3>Sin recomendación</h3><p>Seleccione Sistema, Voltaje, Ubicación y condición de Imax para continuar.</p></div>';
+  State.ui.detailContent.innerHTML = '<div class="empty-state"><h3>Sin selección</h3><p>Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.</p></div>';
 
-  elements.heroTitle.textContent = "Sin coincidencias";
-  elements.heroSubtitle.textContent = "No existe recomendación fuera de la Matriz de Decisión.";
-  elements.heroImage.removeAttribute("src");
-  elements.heroImage.style.display = "none";
-  elements.heroFicha.style.display = "none";
-  elements.heroWhatsapp.style.display = "none";
+  State.ui.heroTitle.textContent = "Sin selección";
+  State.ui.heroSubtitle.textContent = "Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.";
+  State.ui.heroImage.removeAttribute("src");
+  State.ui.heroImage.style.display = "none";
+  State.ui.heroFicha.style.display = "none";
+  State.ui.heroWhatsapp.style.display = "none";
+
+  renderKPIs();
 }
 
-function openFicha(model) {
-  const url = model && model["Ficha Técnica"];
-  if (url) {
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
+function renderNoResults() {
+  State.ui.initialState.style.display = "";
+  State.ui.resultsCount.textContent = "0";
+  State.ui.filterSummary.textContent = "No existe una recomendación en la Matriz de Decisión para la combinación seleccionada.";
+
+  State.ui.modelList.innerHTML = '<div class="empty-state"><h3>Sin recomendación</h3><p>No existe una regla compatible en la Matriz de Decisión.</p></div>';
+  State.ui.detailContent.innerHTML = '<div class="empty-state"><h3>Sin coincidencias</h3><p>No se encontró una configuración válida para esta combinación.</p></div>';
+
+  State.ui.heroTitle.textContent = "Sin coincidencias";
+  State.ui.heroSubtitle.textContent = "No existe recomendación fuera de la Matriz de Decisión.";
+  State.ui.heroImage.removeAttribute("src");
+  State.ui.heroImage.style.display = "none";
+  State.ui.heroFicha.style.display = "none";
+  State.ui.heroWhatsapp.style.display = "none";
+
+  renderKPIs();
 }
 
-function openWhatsApp(model) {
-  if (!model) return;
-  const message = `Hola, necesito cotizar el modelo ${safeText(model["Modelo"])} (${safeText(model["COD. LMY"])}).`;
-  const url = `https://wa.me/593987750099?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-function renderRecommendation(rule, model) {
-  const alternativeSeries = getAlternativeSeries(rule);
-  const alternativeCards = alternativeSeries.map((serie) => {
-    const altModel = pickModelForSeries(rule, serie);
-    return {
-      serie,
-      model: altModel
-    };
-  });
-
-  currentResult = { rule, model };
-  elements.initialState.style.display = "none";
-  elements.resultsCount.textContent = alternativeSeries.length;
-  elements.kpiFiltered.textContent = 1;
-  updateKpiVoltage(model);
-  elements.filterSummary.textContent = `Regla ${safeText(rule["ID"])} aplicada desde Matriz de Decisión.`;
-
-  elements.modelList.innerHTML = `
-    <article class="model-card active">
-      <h4>Serie recomendada: ${safeText(rule["Serie Recomendada"])}</h4>
-      <div class="model-meta">
-        <span>ID Regla: ${safeText(rule["ID"])}</span>
-        <span>Alternativas: ${alternativeSeries.length ? alternativeSeries.join(", ") : "Sin alternativas"}</span>
-        <span>Imax: ${rule["¿Conoce Imax?"] === "Sí" ? safeText(rule["Imax solicitado"]) : "No especificado"}</span>
-      </div>
-    </article>
-  `;
-
-  elements.heroTitle.textContent = safeText(model["Modelo"]);
-  elements.heroSubtitle.textContent = `${safeText(model["COD. LMY"])} · ${safeText(model["Tipo"])} · ${safeText(model["Voltaje"])}`;
-  elements.heroImage.src = IMAGE_PLACEHOLDER;
-  elements.heroImage.alt = safeText(model["Modelo"]);
-  elements.heroImage.style.display = "";
-  elements.heroFicha.style.display = "";
-  elements.heroWhatsapp.style.display = "";
-
-  elements.detailContent.innerHTML = `
-    <div class="detail-card">
-      <div class="detail-top">
-        <img data-role="recommended-image" src="${IMAGE_PLACEHOLDER}" alt="${safeText(model["Modelo"])}" />
-        <div>
-          <p class="hero-badge">Producto recomendado</p>
-          <h3>${safeText(model["Modelo"])}</h3>
-          <p>${safeText(model["COD. LMY"])}</p>
-          <div class="hero-actions">
-            <button class="primary-btn" data-action="ficha">Descargar ficha técnica</button>
-            <button class="secondary-btn" data-action="whatsapp">Cotizar por WhatsApp</button>
-          </div>
-        </div>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-item"><span>Serie</span><strong>${safeText(model["Serie"])}</strong></div>
-        <div class="detail-item"><span>Modelo</span><strong>${safeText(model["Modelo"])}</strong></div>
-        <div class="detail-item"><span>Tipo UL</span><strong>${safeText(model["Tipo"])}</strong></div>
-        <div class="detail-item"><span>Aplicación Recomendada</span><strong>${safeText(model["Aplicación Recomendada"])}</strong></div>
-        <div class="detail-item"><span>MCOV</span><strong>${safeText(model["MCOV"])}</strong></div>
-        <div class="detail-item"><span>VPR</span><strong>${safeText(model["VPR"])}</strong></div>
-        <div class="detail-item"><span>In</span><strong>${safeText(model["In - Corriente Nominal de Descarga (kA)"])}</strong></div>
-        <div class="detail-item"><span>Imax</span><strong>${safeText(model["Imax - Corriente Máxima de Descarga (kA)"])}</strong></div>
-        <div class="detail-item"><span>SCCR</span><strong>${safeText(model["SCCR"])}</strong></div>
-        <div class="detail-item"><span>Índice de Protección</span><strong>${safeText(model["Índice de protección"])}</strong></div>
-        <div class="detail-item"><span>LED</span><strong>${safeText(model["LED de estado de protección"])}</strong></div>
-        <div class="detail-item"><span>Alarma</span><strong>${safeText(model["Alarma audible"])}</strong></div>
-        <div class="detail-item"><span>Contactos Secos</span><strong>${safeText(model["Contactos secos Forma C"])}</strong></div>
-        <div class="detail-item"><span>EMI/RFI</span><strong>${safeText(model["Filtrado EMI/RFI (UL 1283)"])}</strong></div>
-        <div class="detail-item"><span>Precio</span><strong>${safeText(model["PVP"])}</strong></div>
-        <div class="detail-item"><span>Alternativas</span><strong>${alternativeSeries.length ? alternativeSeries.join(", ") : "Sin alternativas"}</strong></div>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-item"><span>Justificación</span><strong>${safeText(rule["Justificación"])}</strong></div>
-        <div class="detail-item"><span>Observación</span><strong>${safeText(rule["Observación"])}</strong></div>
-      </div>
-    </div>
-    ${alternativeCards.map((alt, index) => `
+function renderAlternatives() {
+  return State.alternativeModels.map((alternative, index) => `
       <div class="detail-card">
         <div class="detail-top">
-          <img data-role="alternative-image" data-alt-index="${index}" src="${IMAGE_PLACEHOLDER}" alt="${safeText(alt.model?.["Modelo"] || `Serie ${alt.serie}`)}" />
+          <img data-role="alternative-image" data-index="${index}" src="${CONFIG.placeholderImage}" alt="${textOrDash(alternative.modelRecord?.Modelo || `Serie ${alternative.seriesCode}`)}" />
           <div>
-            <p class="hero-badge">Alternativa de serie ${safeText(alt.serie)}</p>
-            <h3>${safeText(alt.model?.["Modelo"] || `Serie ${alt.serie} sin modelo disponible`)}</h3>
-            <p>${safeText(alt.model?.["COD. LMY"] || "Sin código")}</p>
+            <p class="hero-badge">Alternativa de serie ${textOrDash(alternative.seriesCode)}</p>
+            <h3>${textOrDash(alternative.modelRecord?.Modelo || `Serie ${alternative.seriesCode} sin modelo disponible`)}</h3>
+            <p>${textOrDash(alternative.modelRecord?.["COD. LMY"] || "Sin código")}</p>
             <div class="hero-actions">
-              <button class="primary-btn" data-action="ficha-alt" data-alt-index="${index}" ${alt.model?.["Ficha Técnica"] ? "" : "disabled"}>Ver ficha técnica</button>
+              <button class="primary-btn" data-action="alternative-sheet" data-index="${index}" ${alternative.modelRecord?.["Ficha Técnica"] ? "" : "disabled"}>Ver ficha técnica</button>
             </div>
           </div>
         </div>
         <div class="detail-grid">
-          <div class="detail-item"><span>Serie</span><strong>${safeText(alt.serie)}</strong></div>
-          <div class="detail-item"><span>Modelo</span><strong>${safeText(alt.model?.["Modelo"] || "No disponible")}</strong></div>
-          <div class="detail-item"><span>Imax</span><strong>${safeText(alt.model?.["Imax - Corriente Máxima de Descarga (kA)"] || "No disponible")}</strong></div>
-          <div class="detail-item"><span>MCOV</span><strong>${safeText(alt.model?.["MCOV"] || "No disponible")}</strong></div>
+          <div class="detail-item"><span>Serie</span><strong>${textOrDash(alternative.seriesCode)}</strong></div>
+          <div class="detail-item"><span>Modelo</span><strong>${textOrDash(alternative.modelRecord?.Modelo || "No disponible")}</strong></div>
+          <div class="detail-item"><span>Imax</span><strong>${textOrDash(alternative.modelRecord?.["Imax - Corriente Máxima de Descarga (kA)"] || "No disponible")}</strong></div>
+          <div class="detail-item"><span>MCOV</span><strong>${textOrDash(alternative.modelRecord?.MCOV || "No disponible")}</strong></div>
         </div>
       </div>
-    `).join("")}
+    `).join("");
+}
+
+function renderRecommendation() {
+  const ruleRecord = State.currentRule;
+  const modelRecord = State.currentModel;
+  const alternativesMarkup = renderAlternatives();
+  const alternativeSeries = State.alternativeModels.map((item) => item.seriesCode);
+
+  State.ui.initialState.style.display = "none";
+  State.ui.resultsCount.textContent = String(State.alternativeModels.length);
+  State.ui.filterSummary.textContent = `Regla ${textOrDash(ruleRecord.ID)} aplicada desde Matriz de Decisión.`;
+
+  State.ui.modelList.innerHTML = `
+    <article class="model-card active">
+      <h4>Serie recomendada: ${textOrDash(ruleRecord["Serie Recomendada"])}</h4>
+      <div class="model-meta">
+        <span>ID Regla: ${textOrDash(ruleRecord.ID)}</span>
+        <span>Alternativas: ${alternativeSeries.length ? alternativeSeries.join(", ") : "Sin alternativas"}</span>
+        <span>Imax: ${ruleRecord["¿Conoce Imax?"] === "Sí" ? textOrDash(ruleRecord["Imax solicitado"]) : "No especificado"}</span>
+      </div>
+    </article>
   `;
 
-  const fichaBtn = elements.detailContent.querySelector('[data-action="ficha"]');
-  const waBtn = elements.detailContent.querySelector('[data-action="whatsapp"]');
-  fichaBtn.addEventListener("click", () => openFicha(model));
-  waBtn.addEventListener("click", () => openWhatsApp(model));
+  State.ui.heroTitle.textContent = textOrDash(modelRecord.Modelo);
+  State.ui.heroSubtitle.textContent = `${textOrDash(modelRecord["COD. LMY"])} · ${textOrDash(modelRecord.Tipo)} · ${textOrDash(modelRecord.Voltaje)}`;
+  State.ui.heroImage.src = CONFIG.placeholderImage;
+  State.ui.heroImage.alt = textOrDash(modelRecord.Modelo);
+  State.ui.heroImage.style.display = "";
+  State.ui.heroFicha.style.display = "";
+  State.ui.heroWhatsapp.style.display = "";
 
-  assignResolvedImage(elements.heroImage, model);
-  assignResolvedImage(elements.detailContent.querySelector('[data-role="recommended-image"]'), model);
+  State.ui.detailContent.innerHTML = `
+    <div class="detail-card">
+      <div class="detail-top">
+        <img data-role="recommended-image" src="${CONFIG.placeholderImage}" alt="${textOrDash(modelRecord.Modelo)}" />
+        <div>
+          <p class="hero-badge">Producto recomendado</p>
+          <h3>${textOrDash(modelRecord.Modelo)}</h3>
+          <p>${textOrDash(modelRecord["COD. LMY"])}</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-action="recommended-sheet">Descargar ficha técnica</button>
+            <button class="secondary-btn" data-action="recommended-whatsapp">Cotizar por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item"><span>Serie</span><strong>${textOrDash(modelRecord.Serie)}</strong></div>
+        <div class="detail-item"><span>Modelo</span><strong>${textOrDash(modelRecord.Modelo)}</strong></div>
+        <div class="detail-item"><span>Tipo UL</span><strong>${textOrDash(modelRecord.Tipo)}</strong></div>
+        <div class="detail-item"><span>Aplicación Recomendada</span><strong>${textOrDash(modelRecord["Aplicación Recomendada"])}</strong></div>
+        <div class="detail-item"><span>MCOV</span><strong>${textOrDash(modelRecord.MCOV)}</strong></div>
+        <div class="detail-item"><span>VPR</span><strong>${textOrDash(modelRecord.VPR)}</strong></div>
+        <div class="detail-item"><span>In</span><strong>${textOrDash(modelRecord["In - Corriente Nominal de Descarga (kA)"])}</strong></div>
+        <div class="detail-item"><span>Imax</span><strong>${textOrDash(modelRecord["Imax - Corriente Máxima de Descarga (kA)"])}</strong></div>
+        <div class="detail-item"><span>SCCR</span><strong>${textOrDash(modelRecord.SCCR)}</strong></div>
+        <div class="detail-item"><span>Índice de Protección</span><strong>${textOrDash(modelRecord["Índice de protección"])}</strong></div>
+        <div class="detail-item"><span>LED</span><strong>${textOrDash(modelRecord["LED de estado de protección"])}</strong></div>
+        <div class="detail-item"><span>Alarma</span><strong>${textOrDash(modelRecord["Alarma audible"])}</strong></div>
+        <div class="detail-item"><span>Contactos Secos</span><strong>${textOrDash(modelRecord["Contactos secos Forma C"])}</strong></div>
+        <div class="detail-item"><span>EMI/RFI</span><strong>${textOrDash(modelRecord["Filtrado EMI/RFI (UL 1283)"])}</strong></div>
+        <div class="detail-item"><span>Precio</span><strong>${textOrDash(modelRecord.PVP)}</strong></div>
+        <div class="detail-item"><span>Alternativas</span><strong>${alternativeSeries.length ? alternativeSeries.join(", ") : "Sin alternativas"}</strong></div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item"><span>Justificación</span><strong>${textOrDash(ruleRecord.Justificación)}</strong></div>
+        <div class="detail-item"><span>Observación</span><strong>${textOrDash(ruleRecord.Observación)}</strong></div>
+      </div>
+    </div>
+    ${alternativesMarkup}
+  `;
 
-  elements.detailContent.querySelectorAll('[data-role="alternative-image"]').forEach((img) => {
-    const index = Number(img.dataset.altIndex);
-    const alt = alternativeCards[index];
-    assignResolvedImage(img, alt?.model || null);
-  });
-
-  elements.detailContent.querySelectorAll('[data-action="ficha-alt"]').forEach((button) => {
-    button.addEventListener("click", () => {
-      const index = Number(button.dataset.altIndex);
-      const alt = alternativeCards[index];
-      if (alt?.model) {
-        openFicha(alt.model);
+  State.ui.detailContent
+    .querySelector('[data-action="recommended-sheet"]')
+    .addEventListener("click", () => {
+      const technicalSheetUrl = modelRecord["Ficha Técnica"];
+      if (technicalSheetUrl) {
+        window.open(technicalSheetUrl, "_blank", "noopener,noreferrer");
       }
     });
-  });
+
+  State.ui.detailContent
+    .querySelector('[data-action="recommended-whatsapp"]')
+    .addEventListener("click", () => {
+      const message = `Hola, necesito cotizar el modelo ${textOrDash(modelRecord.Modelo)} (${textOrDash(modelRecord["COD. LMY"])}).`;
+      const url = `https://wa.me/593987750099?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+  State.ui.detailContent
+    .querySelectorAll('[data-action="alternative-sheet"]')
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.index);
+        const alternative = State.alternativeModels[index];
+        const technicalSheetUrl = alternative?.modelRecord?.["Ficha Técnica"];
+        if (technicalSheetUrl) {
+          window.open(technicalSheetUrl, "_blank", "noopener,noreferrer");
+        }
+      });
+    });
+
+  applyImageWithFallback(State.ui.heroImage, modelRecord);
+  applyImageWithFallback(
+    State.ui.detailContent.querySelector('[data-role="recommended-image"]'),
+    modelRecord
+  );
+
+  State.ui.detailContent
+    .querySelectorAll('[data-role="alternative-image"]')
+    .forEach((imgElement) => {
+      const index = Number(imgElement.dataset.index);
+      const alternative = State.alternativeModels[index];
+      applyImageWithFallback(imgElement, alternative?.modelRecord || null);
+    });
+
+  renderKPIs();
 }
 
-/* 8. Eventos */
-function handleSystemChange() {
-  state.selection.sistema = elements.sistema.value;
-  state.selection.voltaje = "";
-  state.selection.conoceImax = "";
-  state.selection.imax = "";
-  elements.voltaje.value = "";
-  elements.aplicacion.value = "";
-  elements.serie.value = "";
+/* =====================================================
+   8. EVENTOS
+===================================================== */
+function onSystemChange() {
+  State.filters.electricalSystem = State.ui.systemSelect.value;
+  State.filters.voltageLevel = "";
+  State.filters.knowsImax = "";
+  State.filters.requestedImax = "";
 
-  updateVoltageOptions();
-  updateConoceImaxAvailability();
-  updateImaxOptions();
-  evaluateSelection();
+  State.ui.voltageSelect.value = "";
+  State.ui.knowsImaxSelect.value = "";
+  State.ui.imaxSelect.value = "";
+
+  refreshVoltageFilter();
+  refreshKnowsImaxFilterState();
+  refreshImaxFilter();
+  executeDecisionFlow();
 }
 
-function handleVoltageChange() {
-  state.selection.voltaje = elements.voltaje.value;
-  state.selection.conoceImax = "";
-  state.selection.imax = "";
-  elements.aplicacion.value = "";
-  elements.serie.value = "";
+function onVoltageChange() {
+  State.filters.voltageLevel = State.ui.voltageSelect.value;
+  State.filters.knowsImax = "";
+  State.filters.requestedImax = "";
 
-  updateConoceImaxAvailability();
-  updateImaxOptions();
-  evaluateSelection();
+  State.ui.knowsImaxSelect.value = "";
+  State.ui.imaxSelect.value = "";
+
+  refreshKnowsImaxFilterState();
+  refreshImaxFilter();
+  executeDecisionFlow();
 }
 
-function handleLocationChange() {
-  state.selection.ubicacion = elements.tipo.value;
-  state.selection.conoceImax = "";
-  state.selection.imax = "";
-  elements.aplicacion.value = "";
-  elements.serie.value = "";
+function onLocationChange() {
+  State.filters.installationLocation = State.ui.locationSelect.value;
+  State.filters.knowsImax = "";
+  State.filters.requestedImax = "";
 
-  updateConoceImaxAvailability();
-  updateImaxOptions();
-  evaluateSelection();
+  State.ui.knowsImaxSelect.value = "";
+  State.ui.imaxSelect.value = "";
+
+  refreshKnowsImaxFilterState();
+  refreshImaxFilter();
+  executeDecisionFlow();
 }
 
-function handleConoceImaxChange() {
-  state.selection.conoceImax = elements.aplicacion.value;
-  state.selection.imax = "";
-  elements.serie.value = "";
+function onKnowsImaxChange() {
+  State.filters.knowsImax = State.ui.knowsImaxSelect.value;
+  State.filters.requestedImax = "";
 
-  updateImaxOptions();
-  evaluateSelection();
+  State.ui.imaxSelect.value = "";
+
+  refreshImaxFilter();
+  executeDecisionFlow();
 }
 
-function handleImaxChange() {
-  state.selection.imax = elements.serie.value;
-  evaluateSelection();
+function onImaxChange() {
+  State.filters.requestedImax = State.ui.imaxSelect.value;
+  executeDecisionFlow();
 }
 
-function bindEvents() {
-  elements.tipo.addEventListener("change", handleLocationChange);
-  elements.sistema.addEventListener("change", handleSystemChange);
-  elements.voltaje.addEventListener("change", handleVoltageChange);
-  elements.aplicacion.addEventListener("change", handleConoceImaxChange);
-  elements.serie.addEventListener("change", handleImaxChange);
+function registerEvents() {
+  State.ui.systemSelect.addEventListener("change", onSystemChange);
+  State.ui.voltageSelect.addEventListener("change", onVoltageChange);
+  State.ui.locationSelect.addEventListener("change", onLocationChange);
+  State.ui.knowsImaxSelect.addEventListener("change", onKnowsImaxChange);
+  State.ui.imaxSelect.addEventListener("change", onImaxChange);
 
-  elements.heroFicha.addEventListener("click", () => {
-    if (currentResult?.model) {
-      openFicha(currentResult.model);
+  State.ui.heroFicha.addEventListener("click", () => {
+    if (!State.currentModel) {
+      return;
+    }
+
+    const technicalSheetUrl = State.currentModel["Ficha Técnica"];
+    if (technicalSheetUrl) {
+      window.open(technicalSheetUrl, "_blank", "noopener,noreferrer");
     }
   });
 
-  elements.heroWhatsapp.addEventListener("click", () => {
-    if (currentResult?.model) {
-      openWhatsApp(currentResult.model);
+  State.ui.heroWhatsapp.addEventListener("click", () => {
+    if (!State.currentModel) {
+      return;
     }
+
+    const message = `Hola, necesito cotizar el modelo ${textOrDash(State.currentModel.Modelo)} (${textOrDash(State.currentModel["COD. LMY"])}).`;
+    const url = `https://wa.me/593987750099?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   });
 }
 
-/* 9. Inicializacion */
+/* =====================================================
+   9. INICIALIZACIÓN
+===================================================== */
 async function init() {
   try {
-    const [modelsJson, rulesJson] = await Promise.all([
-      loadJson("modelos.json"),
-      loadJson("matrizDecision.json")
-    ]);
+    // 1. Cargar JSON
+    await loadData();
 
-    state.models = Array.isArray(modelsJson) ? modelsJson : [];
-    state.rules = Array.isArray(rulesJson) ? normalizeRules(rulesJson) : [];
-    buildModelIndexes();
+    // 2. Inicializar estado
+    State.ui = getUiRefs();
+    State.filters.electricalSystem = "";
+    State.filters.voltageLevel = "";
+    State.filters.installationLocation = "";
+    State.filters.knowsImax = "";
+    State.filters.requestedImax = "";
+    clearCurrentSelection();
 
-    if (!state.models.length || !state.rules.length) {
-      throw new Error("No se pudieron cargar los datos del configurador.");
-    }
+    // 3. Construir filtros
+    buildFilters();
 
-    setupFlowLabels();
-    buildFlowControls();
-    updateKpis();
-    bindEvents();
-    renderEmptyState();
+    // 4. Registrar eventos
+    registerEvents();
+
+    // 5. Mostrar pantalla inicial
+    renderEmpty();
   } catch (error) {
     console.error(error);
-    elements.modelList.innerHTML = '<div class="empty-state"><h3>Sin datos</h3><p>No se pudieron leer modelos.json y matrizDecision.json.</p></div>';
-    elements.detailContent.innerHTML = '<div class="empty-state"><h3>Error de lectura</h3><p>Verifique que los archivos JSON estén disponibles y en formato válido.</p></div>';
+    State.ui = getUiRefs();
+    State.ui.modelList.innerHTML = '<div class="empty-state"><h3>Sin datos</h3><p>No se pudieron leer modelos.json y matrizDecision.json.</p></div>';
+    State.ui.detailContent.innerHTML = '<div class="empty-state"><h3>Error de lectura</h3><p>Verifique que los archivos JSON estén disponibles y en formato válido.</p></div>';
   }
 }
 
