@@ -1,0 +1,2640 @@
+[1mdiff --git a/index.html b/index.html[m
+[1mindex 135cbc0..8885a9d 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -117,7 +117,6 @@[m
+       </main>[m
+     </div>[m
+ [m
+[31m-    <script src="modelos.json"></script>[m
+     <script src="script.js"></script>[m
+ [m
+     <footer class="footer-credit">[m
+[1mdiff --git a/modelos.json b/modelos.json[m
+[1mindex 6649118..d39342d 100644[m
+[1m--- a/modelos.json[m
+[1m+++ b/modelos.json[m
+[36m@@ -1,1219 +1,574 @@[m
+[31m-window.LEVITON_MODELS = [[m
+[31m-    {[m
+[31m-        "id": 1,[m
+[31m-        "modelo": "R2120-B",[m
+[31m-        "codigo": "LEV0012M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "R",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "10kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 150",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1HMYrZhqD05dU-bgCVTbOyOfJW-4Ofjpx/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/R2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 2,[m
+[31m-        "modelo": "P2120-B",[m
+[31m-        "codigo": "LEV0013M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 1200V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 426",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1uMyW_tlcoR5015ntNoJ1d1ra_-lXGdrY/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 3,[m
+[31m-        "modelo": "P3120-YB",[m
+[31m-        "codigo": "LEV0017M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 847",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1BK9d5R7E6LhUI_YjapcJQzsA12ecskCa/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 4,[m
+[31m-        "modelo": "P3277-YB",[m
+[31m-        "codigo": "LEV0018M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "350V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 2500V, N-G: 1000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1FL9RJcBq14AB1RKoN-GuQprthi5U6z9T/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 5,[m
+[31m-        "modelo": "B1120-B",[m
+[31m-        "codigo": "LEV0019M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 700V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1_n1SMZqqdwwL5wNXVOimEYenoq0tJtEm/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B1120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 6,[m
+[31m-        "modelo": "B2120-B",[m
+[31m-        "codigo": "LEV0020M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 700V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1uKvHsdg1MeQ28r4vVtYrqzP4mGmKR0S6/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 7,[m
+[31m-        "modelo": "B3120-YB",[m
+[31m-        "codigo": "LEV0015M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1270",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/17rXYMtgXU2WGf7jfDznn6EOmwiBRs6zd/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 8,[m
+[31m-        "modelo": "B3240-DB",[m
+[31m-        "codigo": "LEV0021M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "240 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "275V",[m
+[31m-        "vpr": "L-G: 1000V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/19l4NjYQHD7CiB1fSRDi8X0STRXq5L7u5/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3240-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 9,[m
+[31m-        "modelo": "B3240-HB",[m
+[31m-        "codigo": "LEV0022M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Delta Hi-Leg",[m
+[31m-        "voltaje": "120/240 VAC/CA (Delta Hig - Leg)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180/275V",[m
+[31m-        "vpr": "L-N: 800V, L-G: 700V, N-G: 700V, L-L: 1500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1ZD2kKt61cVprXE8TY861UtFgkikqi5F3/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3240-HB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 10,[m
+[31m-        "modelo": "B3277-YB",[m
+[31m-        "codigo": "LEV0016M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "350V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1550",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1EbGuS9YxXK9cZY6zorsxCtuoxgJXnD0p/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 11,[m
+[31m-        "modelo": "B3347-YB",[m
+[31m-        "codigo": "LEV0023M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "440V/880V",[m
+[31m-        "vpr": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 3000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1Uh46mUrcGRfdH1Xwcfew0yzhZDS0XsgK/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3347-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 12,[m
+[31m-        "modelo": "B3480-DB",[m
+[31m-        "codigo": "LEV0014M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "480 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "550V",[m
+[31m-        "vpr": "L-G: 1800V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1322",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1igU-Q4xr2jwWihkmRIqC7yBT8XbG8lb7/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3480-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 13,[m
+[31m-        "modelo": "M2120-B",[m
+[31m-        "codigo": "LEV0024M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 800V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1WhtxELri1GNWzlhoxOBKFU_yWFbLfUb5/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 14,[m
+[31m-        "modelo": "M3120-YB",[m
+[31m-        "codigo": "LEV0025M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ 2888",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1bHar7W5J05o29Exk7PcF8uj6nK_AnpqS/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 15,[m
+[31m-        "modelo": "M3240-DB",[m
+[31m-        "codigo": "LEV0026M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "240 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "275V",[m
+[31m-        "vpr": "L-G: 900V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1TfyD-ySIz580WLI9bClKWfr-8cL28ns-/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3240-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 16,[m
+[31m-        "modelo": "M3277-YB",[m
+[31m-        "codigo": "LEV0027M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "350V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1x-S3EeuPXwZcgl3BxERUVb_h00Xxb-j4/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 17,[m
+[31m-        "modelo": "M3347-YB",[m
+[31m-        "codigo": "LEV0028M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "440V/880V",[m
+[31m-        "vpr": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 2500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1jKCDi1Xyi_QBH89-RbW9i98QG1KFYd7Y/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3347-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 18,[m
+[31m-        "modelo": "M3480-DB",[m
+[31m-        "codigo": "LEV0029M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "480 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "550V",[m
+[31m-        "vpr": "L-G: 1800V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1o62wr7kIPdxgd-oV07Jc4UCuk8zufIH7/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3480-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 19,[m
+[31m-        "modelo": "M3600-DB",[m
+[31m-        "codigo": "LEV0030M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "600 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "680V",[m
+[31m-        "vpr": "L-G: 2000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1UCSAnI2UC0jwnTQaO17gW0RTwW1RZTfA/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3600-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 20,[m
+[31m-        "modelo": "X2120-C",[m
+[31m-        "codigo": "LEV0031M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "175V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 900V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/16cOG3CN9OzpHfpf4cLKdthTdfa2HnygU/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X2120-C.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 21,[m
+[31m-        "modelo": "X3120-YC",[m
+[31m-        "codigo": "LEV0032M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1SWvAF8j5SEeOumtnMB2tFkYtr1RXM4cA/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X3120-YC.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 22,[m
+[31m-        "modelo": "X3277-YC",[m
+[31m-        "codigo": "LEV0033M",[m
+[31m-        "tipo": "Tipo 1",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero principal",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "320V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1hFZvQqPGGQg7kk79DamrYs2Ul1I5Lz8b/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X3277-YC.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 23,[m
+[31m-        "modelo": "P2120-B",[m
+[31m-        "codigo": "LEV0013M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 1200V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 426",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1uMyW_tlcoR5015ntNoJ1d1ra_-lXGdrY/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P2120-B.webp"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 24,[m
+[31m-        "modelo": "P3120-YB",[m
+[31m-        "codigo": "LEV0017M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 847",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1BK9d5R7E6LhUI_YjapcJQzsA12ecskCa/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 25,[m
+[31m-        "modelo": "P3277-YB",[m
+[31m-        "codigo": "LEV0018M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "350V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 2500V, N-G: 1000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1FL9RJcBq14AB1RKoN-GuQprthi5U6z9T/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 26,[m
+[31m-        "modelo": "B1120-B",[m
+[31m-        "codigo": "LEV0019M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 700V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1_n1SMZqqdwwL5wNXVOimEYenoq0tJtEm/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B1120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 27,[m
+[31m-        "modelo": "B2120-B",[m
+[31m-        "codigo": "LEV0020M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 700V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1uKvHsdg1MeQ28r4vVtYrqzP4mGmKR0S6/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 28,[m
+[31m-        "modelo": "B3120-YB",[m
+[31m-        "codigo": "LEV0015M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1270",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/17rXYMtgXU2WGf7jfDznn6EOmwiBRs6zd/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 29,[m
+[31m-        "modelo": "B3240-DB",[m
+[31m-        "codigo": "LEV0021M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "240 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "275V",[m
+[31m-        "vpr": "L-G: 1000V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/19l4NjYQHD7CiB1fSRDi8X0STRXq5L7u5/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3240-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 30,[m
+[31m-        "modelo": "B3240-HB",[m
+[31m-        "codigo": "LEV0022M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Delta Hi-Leg",[m
+[31m-        "voltaje": "120/240 VAC/CA (Delta Hig - Leg)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180/275V",[m
+[31m-        "vpr": "L-N: 800V, L-G: 700V, N-G: 700V, L-L: 1500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1ZD2kKt61cVprXE8TY861UtFgkikqi5F3/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3240-HB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 31,[m
+[31m-        "modelo": "B3277-YB",[m
+[31m-        "codigo": "LEV0016M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "350V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1550",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1EbGuS9YxXK9cZY6zorsxCtuoxgJXnD0p/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 32,[m
+[31m-        "modelo": "B3347-YB",[m
+[31m-        "codigo": "LEV0023M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "440V/880V",[m
+[31m-        "vpr": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 3000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1Uh46mUrcGRfdH1Xwcfew0yzhZDS0XsgK/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3347-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 33,[m
+[31m-        "modelo": "B3480-DB",[m
+[31m-        "codigo": "LEV0014M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "480 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "550V",[m
+[31m-        "vpr": "L-G: 1800V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1322",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1igU-Q4xr2jwWihkmRIqC7yBT8XbG8lb7/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3480-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 34,[m
+[31m-        "modelo": "M2120-B",[m
+[31m-        "codigo": "LEV0024M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 800V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1WhtxELri1GNWzlhoxOBKFU_yWFbLfUb5/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 35,[m
+[31m-        "modelo": "M3120-YB",[m
+[31m-        "codigo": "LEV0025M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ 2888",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1bHar7W5J05o29Exk7PcF8uj6nK_AnpqS/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 36,[m
+[31m-        "modelo": "M3240-DB",[m
+[31m-        "codigo": "LEV0026M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "240 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "275V",[m
+[31m-        "vpr": "L-G: 900V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1TfyD-ySIz580WLI9bClKWfr-8cL28ns-/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3240-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 37,[m
+[31m-        "modelo": "M3277-YB",[m
+[31m-        "codigo": "LEV0027M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "350V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1x-S3EeuPXwZcgl3BxERUVb_h00Xxb-j4/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 38,[m
+[31m-        "modelo": "M3347-YB",[m
+[31m-        "codigo": "LEV0028M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "440V/880V",[m
+[31m-        "vpr": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 2500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1jKCDi1Xyi_QBH89-RbW9i98QG1KFYd7Y/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3347-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 39,[m
+[31m-        "modelo": "M3480-DB",[m
+[31m-        "codigo": "LEV0029M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "480 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "550V",[m
+[31m-        "vpr": "L-G: 1800V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1o62wr7kIPdxgd-oV07Jc4UCuk8zufIH7/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3480-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 40,[m
+[31m-        "modelo": "M3600-DB",[m
+[31m-        "codigo": "LEV0030M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "600 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "680V",[m
+[31m-        "vpr": "L-G: 2000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1UCSAnI2UC0jwnTQaO17gW0RTwW1RZTfA/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3600-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 41,[m
+[31m-        "modelo": "X2120-C",[m
+[31m-        "codigo": "LEV0031M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "175V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 900V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/16cOG3CN9OzpHfpf4cLKdthTdfa2HnygU/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X2120-C.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 42,[m
+[31m-        "modelo": "X3120-YC",[m
+[31m-        "codigo": "LEV0032M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1SWvAF8j5SEeOumtnMB2tFkYtr1RXM4cA/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X3120-YC.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 43,[m
+[31m-        "modelo": "X3277-YC",[m
+[31m-        "codigo": "LEV0033M",[m
+[31m-        "tipo": "Tipo 2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero derivado o secundario",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "320V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1hFZvQqPGGQg7kk79DamrYs2Ul1I5Lz8b/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X3277-YC.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 44,[m
+[31m-        "modelo": "P2120-B",[m
+[31m-        "codigo": "LEV0013M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 1200V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 426",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1uMyW_tlcoR5015ntNoJ1d1ra_-lXGdrY/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 45,[m
+[31m-        "modelo": "P3120-YB",[m
+[31m-        "codigo": "LEV0017M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 847",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1BK9d5R7E6LhUI_YjapcJQzsA12ecskCa/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 46,[m
+[31m-        "modelo": "P3277-YB",[m
+[31m-        "codigo": "LEV0018M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "P",[m
+[31m-        "mcov": "350V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 2500V, N-G: 1000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1FL9RJcBq14AB1RKoN-GuQprthi5U6z9T/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/P3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 47,[m
+[31m-        "modelo": "B1120-B",[m
+[31m-        "codigo": "LEV0019M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 700V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1_n1SMZqqdwwL5wNXVOimEYenoq0tJtEm/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B1120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 48,[m
+[31m-        "modelo": "B2120-B",[m
+[31m-        "codigo": "LEV0020M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 700V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1uKvHsdg1MeQ28r4vVtYrqzP4mGmKR0S6/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 49,[m
+[31m-        "modelo": "B3120-YB",[m
+[31m-        "codigo": "LEV0015M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 700V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1270",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/17rXYMtgXU2WGf7jfDznn6EOmwiBRs6zd/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 50,[m
+[31m-        "modelo": "B3240-DB",[m
+[31m-        "codigo": "LEV0021M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "240 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "275V",[m
+[31m-        "vpr": "L-G: 1000V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/19l4NjYQHD7CiB1fSRDi8X0STRXq5L7u5/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3240-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 51,[m
+[31m-        "modelo": "B3240-HB",[m
+[31m-        "codigo": "LEV0022M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Delta Hi-Leg",[m
+[31m-        "voltaje": "120/240 VAC/CA (Delta Hig - Leg)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "180/275V",[m
+[31m-        "vpr": "L-N: 800V, L-G: 700V, N-G: 700V, L-L: 1500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1ZD2kKt61cVprXE8TY861UtFgkikqi5F3/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3240-HB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 52,[m
+[31m-        "modelo": "B3277-YB",[m
+[31m-        "codigo": "LEV0016M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "350V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1550",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1EbGuS9YxXK9cZY6zorsxCtuoxgJXnD0p/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 53,[m
+[31m-        "modelo": "B3347-YB",[m
+[31m-        "codigo": "LEV0023M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "440V/880V",[m
+[31m-        "vpr": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 3000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1Uh46mUrcGRfdH1Xwcfew0yzhZDS0XsgK/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3347-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 54,[m
+[31m-        "modelo": "B3480-DB",[m
+[31m-        "codigo": "LEV0014M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "480 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "B",[m
+[31m-        "mcov": "550V",[m
+[31m-        "vpr": "L-G: 1800V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4X",[m
+[31m-        "precio": "$ 1322",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1igU-Q4xr2jwWihkmRIqC7yBT8XbG8lb7/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/B3480-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 55,[m
+[31m-        "modelo": "M2120-B",[m
+[31m-        "codigo": "LEV0024M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "180V/360V",[m
+[31m-        "vpr": "L-N: 700V, L-G: 800V, N-G: 600V, L-L: 1200V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1WhtxELri1GNWzlhoxOBKFU_yWFbLfUb5/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M2120-B.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 56,[m
+[31m-        "modelo": "M3120-YB",[m
+[31m-        "codigo": "LEV0025M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ 2888",[m
+[31m-        "inventario": "stock",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1bHar7W5J05o29Exk7PcF8uj6nK_AnpqS/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3120-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 57,[m
+[31m-        "modelo": "M3240-DB",[m
+[31m-        "codigo": "LEV0026M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "240 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "275V",[m
+[31m-        "vpr": "L-G: 900V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1TfyD-ySIz580WLI9bClKWfr-8cL28ns-/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3240-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 58,[m
+[31m-        "modelo": "M3277-YB",[m
+[31m-        "codigo": "LEV0027M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "350V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1x-S3EeuPXwZcgl3BxERUVb_h00Xxb-j4/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3277-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 59,[m
+[31m-        "modelo": "M3347-YB",[m
+[31m-        "codigo": "LEV0028M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "440V/880V",[m
+[31m-        "vpr": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 2500V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1jKCDi1Xyi_QBH89-RbW9i98QG1KFYd7Y/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3347-YB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 60,[m
+[31m-        "modelo": "M3480-DB",[m
+[31m-        "codigo": "LEV0029M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "480 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "550V",[m
+[31m-        "vpr": "L-G: 1800V, L-L: 1800V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1o62wr7kIPdxgd-oV07Jc4UCuk8zufIH7/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3480-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 61,[m
+[31m-        "modelo": "M3600-DB",[m
+[31m-        "codigo": "LEV0030M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Delta trifásico",[m
+[31m-        "voltaje": "600 VAC/CA (3F Delta)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "M",[m
+[31m-        "mcov": "680V",[m
+[31m-        "vpr": "L-G: 2000V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1UCSAnI2UC0jwnTQaO17gW0RTwW1RZTfA/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/M3600-DB.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 62,[m
+[31m-        "modelo": "X2120-C",[m
+[31m-        "codigo": "LEV0031M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Monofásico",[m
+[31m-        "voltaje": "120/240 VAC/CA (Monofásico)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "175V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 900V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/16cOG3CN9OzpHfpf4cLKdthTdfa2HnygU/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X2120-C.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 63,[m
+[31m-        "modelo": "X3120-YC",[m
+[31m-        "codigo": "LEV0032M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "150V/300V",[m
+[31m-        "vpr": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1SWvAF8j5SEeOumtnMB2tFkYtr1RXM4cA/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X3120-YC.jpg"[m
+[31m-    },[m
+[31m-    {[m
+[31m-        "id": 64,[m
+[31m-        "modelo": "X3277-YC",[m
+[31m-        "codigo": "LEV0033M",[m
+[31m-        "tipo": "Tipo 1+2",[m
+[31m-        "sistema": "Tres fases estrella",[m
+[31m-        "voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[31m-        "aplicacion": "Tablero pincipal + derivado",[m
+[31m-        "serie": "X",[m
+[31m-        "mcov": "320V/700V",[m
+[31m-        "vpr": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2000V",[m
+[31m-        "sccr": "200kA",[m
+[31m-        "ka": "20kA",[m
+[31m-        "nema": "NEMA 4",[m
+[31m-        "precio": "$ CONSULTAR",[m
+[31m-        "inventario": "importacion",[m
+[31m-        "ficha": "https://drive.google.com/file/d/1hFZvQqPGGQg7kk79DamrYs2Ul1I5Lz8b/view?usp=drivesdk",[m
+[31m-        "imagen": "assets/images/X3277-YC.jpg"[m
+[31m-    }[m
+[31m-];[m
+[31m-[m
+[32m+[m[32m[[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "R",[m
+[32m+[m[32m    "Modelo": "R2120-B",[m
+[32m+[m[32m    "Tipo": "Tipo 2",[m
+[32m+[m[32m    "Sistema": "Monofásico",[m
+[32m+[m[32m    "Voltaje": "120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "CLAVE": "Tipo 2|Monofásico|120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Residencial",[m
+[32m+[m[32m    "MCOV": "180V/360V",[m
+[32m+[m[32m    "VPR": "L-N: 700V, L-L: 1200V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0012M",[m
+[32m+[m[32m    "PVP": 150,[m
+[32m+[m[32m    "ALTERNATIVA": "NO APLICA",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "10kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "18kA/36kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "NO",[m
+[32m+[m[32m    "Contactos secos Forma C": "NO",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "NO",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1HMYrZhqD05dU-bgCVTbOyOfJW-4Ofjpx/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1a82OTPyJeT2R9TuoMst1v2WsJ63bQcnh/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Activo"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "P",[m
+[32m+[m[32m    "Modelo": "P2120-B",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Monofásico",[m
+[32m+[m[32m    "Voltaje": "120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Monofásico|120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Residencial / Comercial Ligero",[m
+[32m+[m[32m    "MCOV": "180V/360V",[m
+[32m+[m[32m    "VPR": "L-N: 700V, L-G: 1200V, N-G: 600V, L-L: 1200V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0013M",[m
+[32m+[m[32m    "PVP": 426,[m
+[32m+[m[32m    "ALTERNATIVA": "B2120-B, M2120-B, X2120-B",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "25kA/50kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "NO",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1uMyW_tlcoR5015ntNoJ1d1ra_-lXGdrY/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1rSkUVb2Vuc0rk24Q3YakjOTVMoVZXmbC/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Activo"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "P",[m
+[32m+[m[32m    "Modelo": "P3120-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Residencial / Comercial Ligero",[m
+[32m+[m[32m    "MCOV": "150V/300V",[m
+[32m+[m[32m    "VPR": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0017M",[m
+[32m+[m[32m    "PVP": 847,[m
+[32m+[m[32m    "ALTERNATIVA": "B3120-YB, M3120-YB, X3120-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "25kA/50kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "NO",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1BK9d5R7E6LhUI_YjapcJQzsA12ecskCa/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/10pufNG7FMHSL-0ovEM4psADAgMWUDqmi/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Activo"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "P",[m
+[32m+[m[32m    "Modelo": "P3277-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Residencial / Comercial Ligero",[m
+[32m+[m[32m    "MCOV": "350V/700V",[m
+[32m+[m[32m    "VPR": "L-N: 1200V, L-G: 2500V, N-G: 1000V, L-L: 2000V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0018M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "B3277-YB, M3277-YB, X3277-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "25kA/50kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "NO",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1FL9RJcBq14AB1RKoN-GuQprthi5U6z9T/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1aAqcvyHsALKKLc-q_nNSZB8BNG4KVVrj/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B1120-B",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Monofásico",[m
+[32m+[m[32m    "Voltaje": "120 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Monofásico|120 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "180V",[m
+[32m+[m[32m    "VPR": "L-N: 700V, L-G: 700V, N-G: 700V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0019M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "NO APLICA",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1_n1SMZqqdwwL5wNXVOimEYenoq0tJtEm/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/16YzroA_6GB5ntxWr0bi0KxQarTcswsMz/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B2120-B",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Monofásico",[m
+[32m+[m[32m    "Voltaje": "120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Monofásico|120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "180V/360V",[m
+[32m+[m[32m    "VPR": "L-N: 700V, L-G: 700V, N-G: 700V, L-L: 1200V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0020M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "P2120-B, M2120-B, X2120-B",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1uKvHsdg1MeQ28r4vVtYrqzP4mGmKR0S6/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1baz_OKNFZssExZ2jFbAzljsE_DvGCM8E/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B3120-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "150V/300V",[m
+[32m+[m[32m    "VPR": "L-N: 700V, L-G: 700V, N-G: 600V, L-L: 1200V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0015M",[m
+[32m+[m[32m    "PVP": 1270,[m
+[32m+[m[32m    "ALTERNATIVA": "P3120-YB, M3120-YB, X3120-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/17rXYMtgXU2WGf7jfDznn6EOmwiBRs6zd/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1hmEbEaqHVU9SY5G-IO2ipceOmNBOB4C6/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Activo"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B3240-DB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Delta trifásico",[m
+[32m+[m[32m    "Voltaje": "240 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Delta trifásico|240 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "275V",[m
+[32m+[m[32m    "VPR": "L-G: 1000V, L-L: 1200V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0021M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "M3240-DB, X3240-DB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/19l4NjYQHD7CiB1fSRDi8X0STRXq5L7u5/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1ysr8OeNeGc4BfdKDtgzyraIWoGD8N3DI/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B3240-HB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Delta Hi-Leg",[m
+[32m+[m[32m    "Voltaje": "120/240 VAC/CA (Delta Hig - Leg)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Delta Hi-Leg|120/240 VAC/CA (Delta Hig - Leg)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "180/275V",[m
+[32m+[m[32m    "VPR": "L-N: 800V, L-G: 700V, N-G: 700V, L-L: 1500V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0022M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "NO APLICA",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1ZD2kKt61cVprXE8TY861UtFgkikqi5F3/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1vUv2U5niMOVL6KsjpBye6IFhYLXQDbS6/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B3277-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "350V/700V",[m
+[32m+[m[32m    "VPR": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2500V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0016M",[m
+[32m+[m[32m    "PVP": 1550,[m
+[32m+[m[32m    "ALTERNATIVA": "P3277-YB, M3277-YB, X3277-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1EbGuS9YxXK9cZY6zorsxCtuoxgJXnD0p/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1eHf2YUllPUYA7kKsXRGVYC7DtNneBLLR/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Activo"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B3347-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|347/600 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "440V/880V",[m
+[32m+[m[32m    "VPR": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 3000V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0023M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "M3347-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1Uh46mUrcGRfdH1Xwcfew0yzhZDS0XsgK/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1Mq5-Ik_RyA1pga4X-aLBFbVGctsyeXrc/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "B",[m
+[32m+[m[32m    "Modelo": "B3480-DB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Delta trifásico",[m
+[32m+[m[32m    "Voltaje": "480 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Delta trifásico|480 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Comercial / Industrial",[m
+[32m+[m[32m    "MCOV": "550V",[m
+[32m+[m[32m    "VPR": "L-G: 1800V, L-L: 1800V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0014M",[m
+[32m+[m[32m    "PVP": 1322,[m
+[32m+[m[32m    "ALTERNATIVA": "M3480-DB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "65kA/130kA ",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4X",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1igU-Q4xr2jwWihkmRIqC7yBT8XbG8lb7/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1CKukwEGCNX7XoytQ1_EmB1-cjyld2cLI/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Activo"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "M",[m
+[32m+[m[32m    "Modelo": "M2120-B",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Monofásico",[m
+[32m+[m[32m    "Voltaje": "120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Monofásico|120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial",[m
+[32m+[m[32m    "MCOV": "180V/360V",[m
+[32m+[m[32m    "VPR": "L-N: 700V, L-G: 800V, N-G: 600V, L-L: 1200V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0024M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "P2120-B, B2120-B, X2120-B",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "130kA/260kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1WhtxELri1GNWzlhoxOBKFU_yWFbLfUb5/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1zSzAUMSExH1qTMvlhyvKNBfCb7OUZbFD/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "M",[m
+[32m+[m[32m    "Modelo": "M3120-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial",[m
+[32m+[m[32m    "MCOV": "150V/300V",[m
+[32m+[m[32m    "VPR": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 1000V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0025M",[m
+[32m+[m[32m    "PVP": 2888,[m
+[32m+[m[32m    "ALTERNATIVA": "P3120-YB, B3120-YB, X3120-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "130kA/260kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1bHar7W5J05o29Exk7PcF8uj6nK_AnpqS/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1Fkpkd-zwbXhahKwVixmkz3aEgjrAeLST/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Activo"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "M",[m
+[32m+[m[32m    "Modelo": "M3240-DB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Delta trifásico",[m
+[32m+[m[32m    "Voltaje": "240 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Delta trifásico|240 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial",[m
+[32m+[m[32m    "MCOV": "275V",[m
+[32m+[m[32m    "VPR": "L-G: 900V, L-L: 1800V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0026M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "B3240-DB, X3240-DB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "130kA/260kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1TfyD-ySIz580WLI9bClKWfr-8cL28ns-/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1rB_gRO8bbMvJVkp1l2zXjsayWGlAfoxi/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "M",[m
+[32m+[m[32m    "Modelo": "M3277-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial",[m
+[32m+[m[32m    "MCOV": "350V",[m
+[32m+[m[32m    "VPR": "L-N: 1200V, L-G: 1200V, N-G: 1000V, L-L: 2000V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0027M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "P3277-YB, B3277-YB, X3277-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "130kA/260kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1x-S3EeuPXwZcgl3BxERUVb_h00Xxb-j4/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1_1DgLLWmcnYtcp0FX_OoutTM1G4VI_VP/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "M",[m
+[32m+[m[32m    "Modelo": "M3347-YB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "347/600 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|347/600 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial",[m
+[32m+[m[32m    "MCOV": "440V/880V",[m
+[32m+[m[32m    "VPR": "L-N: 1500V, L-G: 1500V, N-G: 1500V, L-L: 2500V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0028M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "B3347-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "130kA/260kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1jKCDi1Xyi_QBH89-RbW9i98QG1KFYd7Y/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1kDgJCYf8mx_f2Wo0IkQNuIadx1SdGufs/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "M",[m
+[32m+[m[32m    "Modelo": "M3480-DB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Delta trifásico",[m
+[32m+[m[32m    "Voltaje": "480 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Delta trifásico|480 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial",[m
+[32m+[m[32m    "MCOV": "550V",[m
+[32m+[m[32m    "VPR": "L-G: 1800V, L-L: 1800V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0029M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "B3480-DB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "130kA/260kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1o62wr7kIPdxgd-oV07Jc4UCuk8zufIH7/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1Bs8xTeD82F6kahqYz5epKmbRakw3ok0c/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "M",[m
+[32m+[m[32m    "Modelo": "M3600-DB",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Delta trifásico",[m
+[32m+[m[32m    "Voltaje": "600 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Delta trifásico|600 VAC/CA (3F Delta)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial",[m
+[32m+[m[32m    "MCOV": "680V",[m
+[32m+[m[32m    "VPR": "L-G: 2000V, L-L: 2000V",[m
+[32m+[m[32m    "LCD": "No",[m
+[32m+[m[32m    "COD. LMY": "LEV0030M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "NO APLICA",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "130kA/260kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1UCSAnI2UC0jwnTQaO17gW0RTwW1RZTfA/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/18mWsCHlBtjLuhn5_K5qcHbrCvsZES-8y/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "X",[m
+[32m+[m[32m    "Modelo": "X2120-C",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Monofásico",[m
+[32m+[m[32m    "Voltaje": "120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Monofásico|120/240 VAC/CA (Monofásico)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial cargas extremas",[m
+[32m+[m[32m    "MCOV": "175V/300V",[m
+[32m+[m[32m    "VPR": "L-N: 600V, L-G: 700V, N-G: 600V, L-L: 900V",[m
+[32m+[m[32m    "LCD": "Sí",[m
+[32m+[m[32m    "COD. LMY": "LEV0031M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "P2120-B, M2120-B, M2120-B",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "200kA/400kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/16cOG3CN9OzpHfpf4cLKdthTdfa2HnygU/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1tZyKvDIP6348MtwlWVjrSq-YZZXvB2KW/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "X",[m
+[32m+[m[32m    "Modelo": "X3120-YC",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|208Y/120 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial cargas extremas",[m
+[32m+[m[32m    "MCOV": "150V/300V",[m
+[32m+[m[32m    "VPR": "L-N: 600V, L-G: 600V, N-G: 600V, L-L: 1000V",[m
+[32m+[m[32m    "LCD": "Sí",[m
+[32m+[m[32m    "COD. LMY": "LEV0032M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "P3120-YB, B3120-YB, M3120-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "200kA/400kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1SWvAF8j5SEeOumtnMB2tFkYtr1RXM4cA/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1WkioQhtIVPeu4nzFazuTVQp_7lXQjokO/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "Serie": "X",[m
+[32m+[m[32m    "Modelo": "X3277-YC",[m
+[32m+[m[32m    "Tipo": "Tipo 1",[m
+[32m+[m[32m    "Sistema": "Tres fases estrella",[m
+[32m+[m[32m    "Voltaje": "480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "CLAVE": "Tipo 1|Tres fases estrella|480Y/277 VAC/CA (3F Estrella)",[m
+[32m+[m[32m    "Aplicación Recomendada": "Industrial cargas extremas",[m
+[32m+[m[32m    "MCOV": "320V/700V",[m
+[32m+[m[32m    "VPR": "L-N: 1200V, L-G: 1200V, N-G: 1200V, L-L: 2000V",[m
+[32m+[m[32m    "LCD": "Sí",[m
+[32m+[m[32m    "COD. LMY": "LEV0033M",[m
+[32m+[m[32m    "PVP": "CONSULTAR",[m
+[32m+[m[32m    "ALTERNATIVA": "P3277-YB, B3277-YB, M3277-YB",[m
+[32m+[m[32m    "In - Corriente Nominal de Descarga (kA)": "20kA",[m
+[32m+[m[32m    "Imax - Corriente Máxima de Descarga (kA)": "200kA/400kA",[m
+[32m+[m[32m    "SCCR": "200kA",[m
+[32m+[m[32m    "Índice de protección": "NEMA 4",[m
+[32m+[m[32m    "LED de estado de protección": "SI",[m
+[32m+[m[32m    "Alarma audible": "SI",[m
+[32m+[m[32m    "Contactos secos Forma C": "SI",[m
+[32m+[m[32m    "Filtrado EMI/RFI (UL 1283)": "SI",[m
+[32m+[m[32m    "Ficha Técnica": "https://drive.google.com/file/d/1hFZvQqPGGQg7kk79DamrYs2Ul1I5Lz8b/view?usp=drivesdk",[m
+[32m+[m[32m    "Imágen": "https://drive.google.com/file/d/1TT_ql3hUGUFepyUE_89hJxKcuXWqBxcE/view?usp=drivesdk",[m
+[32m+[m[32m    "Estado": "Importación"[m
+[32m+[m[32m  }[m
+[32m+[m[32m][m
+\ No newline at end of file[m
+[1mdiff --git a/script.js b/script.js[m
+[1mindex dba785f..5c4acba 100644[m
+[1m--- a/script.js[m
+[1m+++ b/script.js[m
+[36m@@ -1,12 +1,32 @@[m
+[32m+[m[32m/* 1. Configuracion */[m
+[32m+[m[32mconst LOCATION_COLUMNS = {[m
+[32m+[m[32m  "Tablero Principal": "Tablero Principal",[m
+[32m+[m[32m  "Tablero Secundario": "Tablero Secundario",[m
+[32m+[m[32m  "Circuito Ramal": "Circuito Ramal"[m
+[32m+[m[32m};[m
+[32m+[m
+[32m+[m[32mconst ALT_SERIES = ["R", "P", "B", "M", "X"];[m
+[32m+[m
+[32m+[m[32mconst IMAGE_PLACEHOLDER = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0f1e36"/><stop offset="1" stop-color="#1b2f52"/></linearGradient></defs><rect width="900" height="620" fill="url(#g)"/><rect x="70" y="70" width="760" height="480" rx="30" fill="#ffffff" opacity="0.08"/><text x="450" y="280" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">LEVITON</text><text x="450" y="340" text-anchor="middle" fill="#cfd8e3" font-family="Segoe UI, Arial, sans-serif" font-size="24">Imagen no disponible</text></svg>`)}`;[m
+[32m+[m
+[32m+[m[32m/* 2. Estado */[m
+ const state = {[m
+[31m-  models: Array.isArray(window.LEVITON_MODELS) ? window.LEVITON_MODELS : [],[m
+[31m-  filtered: [],[m
+[31m-  selectedId: null,[m
+[31m-  filters: {}[m
+[32m+[m[32m  models: [],[m
+[32m+[m[32m  rules: [],[m
+[32m+[m[32m  modelsBySerie: new Map(),[m
+[32m+[m[32m  modelLookupCache: new Map(),[m
+[32m+[m[32m  selection: {[m
+[32m+[m[32m    sistema: "",[m
+[32m+[m[32m    voltaje: "",[m
+[32m+[m[32m    ubicacion: "",[m
+[32m+[m[32m    conoceImax: "",[m
+[32m+[m[32m    imax: ""[m
+[32m+[m[32m  }[m
+ };[m
+ [m
+ const elements = {[m
+   searchInput: document.getElementById("searchInput"),[m
+[32m+[m[32m  searchButton: document.getElementById("searchButton"),[m
+   tipo: document.getElementById("tipoFilter"),[m
+   sistema: document.getElementById("sistemaFilter"),[m
+   voltaje: document.getElementById("voltajeFilter"),[m
+[36m@@ -24,227 +44,639 @@[m [mconst elements = {[m
+   heroSubtitle: document.getElementById("heroSubtitle"),[m
+   heroImage: document.getElementById("heroImage"),[m
+   heroFicha: document.getElementById("heroFicha"),[m
+[31m-  heroWhatsapp: document.getElementById("heroWhatsapp")[m
+[32m+[m[32m  heroWhatsapp: document.getElementById("heroWhatsapp"),[m
+[32m+[m[32m  initialState: document.getElementById("initialState")[m
+ };[m
+ [m
+[31m-function getActiveFilters() {[m
+[31m-  return {[m
+[31m-    search: elements.searchInput.value.trim().toLowerCase(),[m
+[31m-    tipo: elements.tipo.value,[m
+[31m-    sistema: elements.sistema.value,[m
+[31m-    voltaje: elements.voltaje.value,[m
+[31m-    aplicacion: elements.aplicacion.value,[m
+[31m-    serie: elements.serie.value[m
+[31m-  };[m
+[31m-}[m
+[31m-[m
+[31m-function buildFilterOptions() {[m
+[31m-  const values = {[m
+[31m-    tipo: [...new Set(state.models.map((item) => item.tipo))].filter(Boolean).sort(),[m
+[31m-    sistema: [...new Set(state.models.map((item) => item.sistema))].filter(Boolean).sort(),[m
+[31m-    voltaje: [...new Set(state.models.map((item) => item.voltaje))].filter(Boolean).sort(),[m
+[31m-    aplicacion: [...new Set(state.models.map((item) => item.aplicacion))].filter(Boolean).sort(),[m
+[31m-    serie: [...new Set(state.models.map((item) => item.serie))].filter(Boolean).sort()[m
+[31m-  };[m
+[31m-[m
+[31m-  Object.entries(values).forEach(([key, options]) => {[m
+[31m-    const select = elements[key];[m
+[31m-    select.innerHTML = `<option value="">Todos</option>` + options.map((value) => `<option value="${value}">${value}</option>`).join("");[m
+[32m+[m[32mconst imageResolutionCache = new Map();[m
+[32m+[m
+[32m+[m[32mlet currentResult = null;[m
+[32m+[m
+[32m+[m[32m/* 3. Carga de datos */[m
+[32m+[m[32masync function loadJson(path) {[m
+[32m+[m[32m  const response = await fetch(path, { cache: "no-store" });[m
+[32m+[m[32m  if (!response.ok) {[m
+[32m+[m[32m    throw new Error(`No se pudo cargar ${path}`);[m
+[32m+[m[32m  }[m
+[32m+[m[32m  return response.json();[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction normalizeRules(rawRules) {[m
+[32m+[m[32m  return rawRules.map((rule) => {[m
+[32m+[m[32m    const normalized = {};[m
+[32m+[m[32m    Object.keys(rule).forEach((key) => {[m
+[32m+[m[32m      normalized[key.trim()] = rule[key];[m
+[32m+[m[32m    });[m
+[32m+[m[32m    return normalized;[m
+   });[m
+ }[m
+ [m
+[31m-function filteredModels() {[m
+[31m-  const active = getActiveFilters();[m
+[31m-  return state.models.filter((model) => {[m
+[31m-    const query = active.search;[m
+[31m-    const hayTexto = !query || [model.modelo, model.codigo, model.tipo, model.sistema, model.voltaje, model.aplicacion, model.serie].some((value) => String(value).toLowerCase().includes(query));[m
+[31m-    return hayTexto &&[m
+[31m-      (!active.tipo || model.tipo === active.tipo) &&[m
+[31m-      (!active.sistema || model.sistema === active.sistema) &&[m
+[31m-      (!active.voltaje || model.voltaje === active.voltaje) &&[m
+[31m-      (!active.aplicacion || model.aplicacion === active.aplicacion) &&[m
+[31m-      (!active.serie || model.serie === active.serie);[m
+[32m+[m[32mfunction buildModelIndexes() {[m
+[32m+[m[32m  const bySerie = new Map();[m
+[32m+[m[32m  state.models.forEach((model) => {[m
+[32m+[m[32m    const serie = model["Serie"];[m
+[32m+[m[32m    if (!bySerie.has(serie)) {[m
+[32m+[m[32m      bySerie.set(serie, []);[m
+[32m+[m[32m    }[m
+[32m+[m[32m    bySerie.get(serie).push(model);[m
+   });[m
+[32m+[m
+[32m+[m[32m  state.modelsBySerie = bySerie;[m
+[32m+[m[32m  state.modelLookupCache = new Map();[m
+ }[m
+ [m
+[31m-function ensureSelection(items) {[m
+[31m-  if (!items.length) {[m
+[31m-    state.selectedId = null;[m
+[31m-    return;[m
+[32m+[m[32m/* 4. Utilidades */[m
+[32m+[m[32mfunction safeText(value) {[m
+[32m+[m[32m  return value === null || value === undefined || value === "" ? "-" : String(value);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction toNumber(value) {[m
+[32m+[m[32m  if (value === null || value === undefined || value === "") return null;[m
+[32m+[m[32m  const n = Number(value);[m
+[32m+[m[32m  return Number.isFinite(n) ? n : null;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction getTrimmedRuleValue(rule, keyName) {[m
+[32m+[m[32m  const key = Object.keys(rule).find((k) => k.trim() === keyName);[m
+[32m+[m[32m  return key ? rule[key] : undefined;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction parseImaxNumbers(imaxText) {[m
+[32m+[m[32m  return String(imaxText || "")[m
+[32m+[m[32m    .replace(/,/g, ".")[m
+[32m+[m[32m    .match(/\d+(?:\.\d+)?/g)[m
+[32m+[m[32m    ?.map((n) => Number(n))[m
+[32m+[m[32m    .filter((n) => Number.isFinite(n)) || [];[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction toDriveDirectUrl(value) {[m
+[32m+[m[32m  const fileMatch = String(value).match(/drive\.google\.com\/file\/d\/([^/]+)/i);[m
+[32m+[m[32m  if (fileMatch) {[m
+[32m+[m[32m    return `https://drive.google.com/uc?export=view&id=${fileMatch[1]}`;[m
+   }[m
+[31m-  if (!state.selectedId || !items.some((item) => item.id === state.selectedId)) {[m
+[31m-    state.selectedId = items[0].id;[m
+[32m+[m
+[32m+[m[32m  const idMatch = String(value).match(/[?&]id=([^&]+)/i);[m
+[32m+[m[32m  if (idMatch) {[m
+[32m+[m[32m    return `https://drive.google.com/uc?export=view&id=${idMatch[1]}`;[m
+   }[m
+[32m+[m
+[32m+[m[32m  return String(value);[m
+ }[m
+ [m
+[31m-function sameVariantFamily(baseModel, candidate) {[m
+[31m-  if (!baseModel || !candidate) return false;[m
+[31m-  return baseModel.tipo === candidate.tipo &&[m
+[31m-    baseModel.sistema === candidate.sistema &&[m
+[31m-    baseModel.voltaje === candidate.voltaje &&[m
+[31m-    baseModel.aplicacion === candidate.aplicacion;[m
+[32m+[m[32mfunction getImageColumnValue(model) {[m
+[32m+[m[32m  return model?.["Imagen"] || model?.["Imágen"] || model?.["imagen"] || "";[m
+ }[m
+ [m
+[31m-function renderModelList() {[m
+[31m-  state.filtered = filteredModels();[m
+[31m-  ensureSelection(state.filtered);[m
+[32m+[m[32mfunction buildImageCandidates(model) {[m
+[32m+[m[32m  const candidates = [];[m
+[32m+[m[32m  const imageValue = getImageColumnValue(model);[m
+ [m
+[31m-  elements.resultsCount.textContent = 0;[m
+[31m-  elements.kpiFiltered.textContent = 0;[m
+[31m-  elements.filterSummary.textContent = state.filtered.length ? "0 variantes disponibles" : "Sin resultados";[m
+[32m+[m[32m  if (imageValue) {[m
+[32m+[m[32m    candidates.push(toDriveDirectUrl(imageValue));[m
+[32m+[m[32m    candidates.push(String(imageValue));[m
+[32m+[m[32m  }[m
+ [m
+[31m-  if (!state.filtered.length) {[m
+[31m-    elements.modelList.innerHTML = '<div class="empty-state"><h3>No hay resultados</h3><p>Ajusta los filtros para ver otros modelos.</p></div>';[m
+[31m-    elements.detailContent.innerHTML = '<div class="empty-state"><h3>Sin coincidencias</h3><p>No existe un producto compatible con los filtros actuales.</p></div>';[m
+[31m-    return;[m
+[32m+[m[32m  const modelName = model?.["Modelo"];[m
+[32m+[m[32m  if (modelName) {[m
+[32m+[m[32m    candidates.push(`assets/images/${modelName}.jpg`);[m
+[32m+[m[32m    candidates.push(`assets/images/${modelName}.webp`);[m
+[32m+[m[32m    candidates.push(`assets/images/${modelName}.png`);[m
+[32m+[m[32m    candidates.push(`assets/images/${modelName}.jpeg`);[m
+   }[m
+ [m
+[31m-  const recommended = state.filtered.find((item) => item.id === state.selectedId) || state.filtered[0];[m
+[31m-  const variants = state.filtered.filter((item) => sameVariantFamily(recommended, item));[m
+[32m+[m[32m  return [...new Set(candidates.filter(Boolean))];[m
+[32m+[m[32m}[m
+ [m
+[31m-  elements.resultsCount.textContent = variants.length;[m
+[31m-  elements.kpiFiltered.textContent = variants.length;[m
+[31m-  elements.filterSummary.textContent = `${variants.length} variante${variants.length === 1 ? "" : "s"} disponible${variants.length === 1 ? "" : "s"}`;[m
+[32m+[m[32mfunction canLoadImage(url) {[m
+[32m+[m[32m  return new Promise((resolve) => {[m
+[32m+[m[32m    const img = new Image();[m
+[32m+[m[32m    const done = (ok) => {[m
+[32m+[m[32m      img.onload = null;[m
+[32m+[m[32m      img.onerror = null;[m
+[32m+[m[32m      resolve(ok);[m
+[32m+[m[32m    };[m
+[32m+[m
+[32m+[m[32m    img.onload = () => done(true);[m
+[32m+[m[32m    img.onerror = () => done(false);[m
+[32m+[m[32m    img.src = url;[m
+[32m+[m[32m  });[m
+[32m+[m[32m}[m
+ [m
+[31m-  elements.modelList.innerHTML = variants.map((model) => `[m
+[31m-    <article class="model-card ${model.id === state.selectedId ? "active" : ""}" data-id="${model.id}">[m
+[31m-      <h4>${model.modelo}</h4>[m
+[31m-      <div class="model-meta">[m
+[31m-        <span>${model.codigo}</span>[m
+[31m-        <span>${model.tipo}</span>[m
+[31m-        <span>${model.voltaje}</span>[m
+[31m-      </div>[m
+[31m-    </article>[m
+[31m-  `).join("");[m
+[32m+[m[32masync function resolveImageUrl(model) {[m
+[32m+[m[32m  if (!model) return IMAGE_PLACEHOLDER;[m
+ [m
+[31m-  document.querySelectorAll(".model-card").forEach((card) => {[m
+[31m-    card.addEventListener("click", () => {[m
+[31m-      state.selectedId = Number(card.dataset.id);[m
+[31m-      renderModelList();[m
+[31m-      renderDetail();[m
+[31m-    });[m
+[32m+[m[32m  const cacheKey = safeText(model["Modelo"] || model["COD. LMY"]);[m
+[32m+[m[32m  if (imageResolutionCache.has(cacheKey)) {[m
+[32m+[m[32m    return imageResolutionCache.get(cacheKey);[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  const candidates = buildImageCandidates(model);[m
+[32m+[m[32m  for (const candidate of candidates) {[m
+[32m+[m[32m    // Validate image availability before assigning it to the final UI element.[m
+[32m+[m[32m    if (await canLoadImage(candidate)) {[m
+[32m+[m[32m      imageResolutionCache.set(cacheKey, candidate);[m
+[32m+[m[32m      return candidate;[m
+[32m+[m[32m    }[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  imageResolutionCache.set(cacheKey, IMAGE_PLACEHOLDER);[m
+[32m+[m[32m  return IMAGE_PLACEHOLDER;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction assignResolvedImage(target, model) {[m
+[32m+[m[32m  if (!target) return;[m
+[32m+[m[32m  target.src = IMAGE_PLACEHOLDER;[m
+[32m+[m[32m  resolveImageUrl(model).then((url) => {[m
+[32m+[m[32m    target.src = url;[m
+[32m+[m[32m  }).catch(() => {[m
+[32m+[m[32m    target.src = IMAGE_PLACEHOLDER;[m
+   });[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* 5. Construccion de filtros */[m
+[32m+[m[32mfunction setSelectOptions(select, values, placeholder) {[m
+[32m+[m[32m  const options = [`<option value="">${placeholder}</option>`][m
+[32m+[m[32m    .concat(values.map((value) => `<option value="${value}">${value}</option>`));[m
+[32m+[m[32m  select.innerHTML = options.join("");[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction setupFlowLabels() {[m
+[32m+[m[32m  const labels = document.querySelectorAll(".filter-group label span");[m
+[32m+[m[32m  if (labels[0]) labels[0].textContent = "Ubicación";[m
+[32m+[m[32m  if (labels[1]) labels[1].textContent = "Sistema";[m
+[32m+[m[32m  if (labels[2]) labels[2].textContent = "Voltaje";[m
+[32m+[m[32m  if (labels[3]) labels[3].textContent = "¿Conoce Imax?";[m
+[32m+[m[32m  if (labels[4]) labels[4].textContent = "Imax solicitado";[m
+[32m+[m
+[32m+[m[32m  if (elements.searchInput) {[m
+[32m+[m[32m    elements.searchInput.value = "";[m
+[32m+[m[32m    elements.searchInput.disabled = true;[m
+[32m+[m[32m    elements.searchInput.placeholder = "Búsqueda deshabilitada en este flujo";[m
+[32m+[m[32m  }[m
+[32m+[m[32m  if (elements.searchButton) {[m
+[32m+[m[32m    elements.searchButton.disabled = true;[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction updateKpis() {[m
+[32m+[m[32m  elements.kpiTotal.textContent = state.models.length;[m
+[32m+[m[32m  elements.kpiInventory.textContent = state.models.filter((model) => String(model["Estado"]).toLowerCase() === "activo").length;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction updateKpiVoltage(model) {[m
+[32m+[m[32m  elements.kpiVoltage.textContent = safeText(model?.["Voltaje"]);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction buildFlowControls() {[m
+[32m+[m[32m  setSelectOptions(elements.tipo, Object.keys(LOCATION_COLUMNS), "Seleccione ubicación");[m
+[32m+[m[32m  setSelectOptions(elements.sistema, [...new Set(state.rules.map((r) => r["Sistema"]))].filter(Boolean).sort(), "Seleccione sistema");[m
+[32m+[m[32m  setSelectOptions(elements.voltaje, [], "Seleccione voltaje");[m
+[32m+[m[32m  setSelectOptions(elements.aplicacion, ["Sí", "No"], "¿Conoce Imax?");[m
+[32m+[m[32m  setSelectOptions(elements.serie, [], "Seleccione Imax");[m
+[32m+[m
+[32m+[m[32m  elements.voltaje.disabled = true;[m
+[32m+[m[32m  elements.aplicacion.disabled = true;[m
+[32m+[m[32m  elements.serie.disabled = true;[m
+[32m+[m[32m  elements.serie.closest("label").style.display = "none";[m
+[32m+[m[32m}[m
+ [m
+[31m-  renderDetail();[m
+[32m+[m[32mfunction updateVoltageOptions() {[m
+[32m+[m[32m  const { sistema } = state.selection;[m
+[32m+[m[32m  const voltajes = [...new Set([m
+[32m+[m[32m    state.rules[m
+[32m+[m[32m      .filter((r) => !sistema || r["Sistema"] === sistema)[m
+[32m+[m[32m      .map((r) => r["Voltaje"])[m
+[32m+[m[32m  )].filter(Boolean).sort();[m
+[32m+[m
+[32m+[m[32m  setSelectOptions(elements.voltaje, voltajes, "Seleccione voltaje");[m
+[32m+[m[32m  elements.voltaje.disabled = !sistema;[m
+ }[m
+ [m
+[31m-function resolveImageUrl(model) {[m
+[31m-  const value = model?.imagen || "";[m
+[31m-  if (!value) {[m
+[31m-    return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="100%" height="100%" rx="28" fill="#121a29"/><rect x="36" y="46" width="168" height="148" rx="24" fill="#ff2745"/><text x="120" y="122" text-anchor="middle" fill="white" font-size="22" font-family="Arial">${model.modelo}</text></svg>`)}`;[m
+[32m+[m[32mfunction updateConoceImaxAvailability() {[m
+[32m+[m[32m  const ready = state.selection.sistema && state.selection.voltaje && state.selection.ubicacion;[m
+[32m+[m[32m  elements.aplicacion.disabled = !ready;[m
+[32m+[m[32m  if (!ready) {[m
+[32m+[m[32m    elements.aplicacion.value = "";[m
+[32m+[m[32m    state.selection.conoceImax = "";[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction updateImaxOptions() {[m
+[32m+[m[32m  if (state.selection.conoceImax !== "Sí") {[m
+[32m+[m[32m    elements.serie.value = "";[m
+[32m+[m[32m    state.selection.imax = "";[m
+[32m+[m[32m    elements.serie.disabled = true;[m
+[32m+[m[32m    elements.serie.closest("label").style.display = "none";[m
+[32m+[m[32m    return;[m
+   }[m
+ [m
+[31m-  if (value.startsWith("http")) {[m
+[31m-    const match = value.match(/drive\.google\.com\/(?:file\/d\/|uc\?export=download\?*|uc\?export=view\?*).*?id=([^&]+)/i);[m
+[31m-    if (match) {[m
+[31m-      return `https://drive.google.com/uc?export=view&id=${match[1]}`;[m
+[32m+[m[32m  const locationColumn = getActiveLocationColumn();[m
+[32m+[m[32m  const imaxValues = [...new Set([m
+[32m+[m[32m    state.rules[m
+[32m+[m[32m      .filter((rule) => {[m
+[32m+[m[32m        const ruleLocation = toNumber(getTrimmedRuleValue(rule, locationColumn));[m
+[32m+[m[32m        return rule["Sistema"] === state.selection.sistema &&[m
+[32m+[m[32m          rule["Voltaje"] === state.selection.voltaje &&[m
+[32m+[m[32m          rule["¿Conoce Imax?"] === "Sí" &&[m
+[32m+[m[32m          ruleLocation === 1;[m
+[32m+[m[32m      })[m
+[32m+[m[32m      .map((rule) => rule["Imax solicitado"])[m
+[32m+[m[32m      .filter((value) => value !== null && value !== undefined)[m
+[32m+[m[32m      .map((value) => String(value))[m
+[32m+[m[32m  )].sort((a, b) => Number(a) - Number(b));[m
+[32m+[m
+[32m+[m[32m  setSelectOptions(elements.serie, imaxValues, "Seleccione Imax");[m
+[32m+[m[32m  elements.serie.disabled = false;[m
+[32m+[m[32m  elements.serie.closest("label").style.display = "";[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* 6. Motor de decision */[m
+[32m+[m[32mfunction getActiveLocationColumn() {[m
+[32m+[m[32m  return LOCATION_COLUMNS[state.selection.ubicacion] || "";[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction findRule() {[m
+[32m+[m[32m  const locationColumn = getActiveLocationColumn();[m
+[32m+[m[32m  if (!locationColumn) return null;[m
+[32m+[m
+[32m+[m[32m  const requiredImax = state.selection.conoceImax === "Sí" ? state.selection.imax : "";[m
+[32m+[m
+[32m+[m[32m  return state.rules.find((rule) => {[m
+[32m+[m[32m    const locationFlag = toNumber(getTrimmedRuleValue(rule, locationColumn));[m
+[32m+[m[32m    const sameBase =[m
+[32m+[m[32m      rule["Sistema"] === state.selection.sistema &&[m
+[32m+[m[32m      rule["Voltaje"] === state.selection.voltaje &&[m
+[32m+[m[32m      rule["¿Conoce Imax?"] === state.selection.conoceImax &&[m
+[32m+[m[32m      locationFlag === 1;[m
+[32m+[m
+[32m+[m[32m    if (!sameBase) return false;[m
+[32m+[m
+[32m+[m[32m    if (state.selection.conoceImax === "Sí") {[m
+[32m+[m[32m      return String(rule["Imax solicitado"]) === String(requiredImax);[m
+     }[m
+[31m-    return value;[m
+[32m+[m
+[32m+[m[32m    return true;[m
+[32m+[m[32m  }) || null;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction pickCompatibleModel(rule) {[m
+[32m+[m[32m  return pickModelForSeries(rule, rule["Serie Recomendada"]);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction pickModelForSeries(rule, serie) {[m
+[32m+[m[32m  const cacheKey = [[m
+[32m+[m[32m    serie,[m
+[32m+[m[32m    rule["Sistema"],[m
+[32m+[m[32m    rule["Voltaje"],[m
+[32m+[m[32m    rule["¿Conoce Imax?"],[m
+[32m+[m[32m    String(rule["Imax solicitado"] ?? "")[m
+[32m+[m[32m  ].join("|");[m
+[32m+[m
+[32m+[m[32m  if (state.modelLookupCache.has(cacheKey)) {[m
+[32m+[m[32m    return state.modelLookupCache.get(cacheKey);[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  const serieModels = state.modelsBySerie.get(serie) || [];[m
+[32m+[m[32m  const sameElectrical = serieModels.filter((model) =>[m
+[32m+[m[32m    model["Serie"] === serie &&[m
+[32m+[m[32m    model["Sistema"] === rule["Sistema"] &&[m
+[32m+[m[32m    model["Voltaje"] === rule["Voltaje"][m
+[32m+[m[32m  );[m
+[32m+[m
+[32m+[m[32m  if (!sameElectrical.length) {[m
+[32m+[m[32m    state.modelLookupCache.set(cacheKey, null);[m
+[32m+[m[32m    return null;[m
+   }[m
+ [m
+[31m-  if (value.startsWith("assets/")) {[m
+[31m-    return value;[m
+[32m+[m[32m  if (rule["¿Conoce Imax?"] === "Sí") {[m
+[32m+[m[32m    const requested = toNumber(rule["Imax solicitado"]);[m
+[32m+[m[32m    const exact = sameElectrical.find((model) => {[m
+[32m+[m[32m      const values = parseImaxNumbers(model["Imax - Corriente Máxima de Descarga (kA)"]);[m
+[32m+[m[32m      return requested !== null && values.some((v) => v === requested);[m
+[32m+[m[32m    });[m
+[32m+[m[32m    if (exact) {[m
+[32m+[m[32m      state.modelLookupCache.set(cacheKey, exact);[m
+[32m+[m[32m      return exact;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    const compatible = sameElectrical.find((model) => {[m
+[32m+[m[32m      const values = parseImaxNumbers(model["Imax - Corriente Máxima de Descarga (kA)"]);[m
+[32m+[m[32m      const maxValue = values.length ? Math.max(...values) : null;[m
+[32m+[m[32m      return requested !== null && maxValue !== null && requested <= maxValue;[m
+[32m+[m[32m    });[m
+[32m+[m[32m    if (compatible) {[m
+[32m+[m[32m      state.modelLookupCache.set(cacheKey, compatible);[m
+[32m+[m[32m      return compatible;[m
+[32m+[m[32m    }[m
+   }[m
+ [m
+[31m-  return value;[m
+[32m+[m[32m  state.modelLookupCache.set(cacheKey, sameElectrical[0]);[m
+[32m+[m[32m  return sameElectrical[0];[m
+ }[m
+ [m
+[31m-function formatImage(model) {[m
+[31m-  return resolveImageUrl(model);[m
+[32m+[m[32mfunction getAlternativeSeries(rule) {[m
+[32m+[m[32m  return ALT_SERIES.filter((serie) => toNumber(rule[serie]) === 1);[m
+ }[m
+ [m
+[31m-function renderDetail() {[m
+[31m-  const model = state.filtered.find((item) => item.id === state.selectedId) || state.filtered[0];[m
+[32m+[m[32mfunction evaluateSelection() {[m
+[32m+[m[32m  const hasBaseSelection = state.selection.sistema && state.selection.voltaje && state.selection.ubicacion && state.selection.conoceImax;[m
+[32m+[m[32m  const requiresImax = state.selection.conoceImax === "Sí";[m
+[32m+[m
+[32m+[m[32m  if (!hasBaseSelection || (requiresImax && !state.selection.imax)) {[m
+[32m+[m[32m    currentResult = null;[m
+[32m+[m[32m    renderEmptyState();[m
+[32m+[m[32m    return;[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  const rule = findRule();[m
+[32m+[m[32m  if (!rule) {[m
+[32m+[m[32m    currentResult = null;[m
+[32m+[m[32m    renderNoMatchState();[m
+[32m+[m[32m    return;[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  const model = pickCompatibleModel(rule);[m
+   if (!model) {[m
+[31m-    elements.detailContent.innerHTML = '<div class="empty-state"><h3>Sin coincidencias</h3><p>Elige otros filtros para comenzar.</p></div>';[m
+[32m+[m[32m    currentResult = null;[m
+[32m+[m[32m    renderNoMatchState();[m
+     return;[m
+   }[m
+ [m
+[31m-  elements.heroTitle.textContent = `${model.modelo}`;[m
+[31m-  elements.heroSubtitle.textContent = `${model.codigo} · ${model.tipo} · ${model.voltaje}`;[m
+[31m-  elements.heroImage.src = formatImage(model);[m
+[31m-  elements.heroImage.alt = model.modelo;[m
+[32m+[m[32m  renderRecommendation(rule, model);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* 7. Render */[m
+[32m+[m[32mfunction renderEmptyState() {[m
+[32m+[m[32m  elements.initialState.style.display = "";[m
+[32m+[m[32m  elements.resultsCount.textContent = 0;[m
+[32m+[m[32m  elements.kpiFiltered.textContent = 0;[m
+[32m+[m[32m  elements.kpiVoltage.textContent = "-";[m
+[32m+[m[32m  elements.filterSummary.textContent = "Seleccione las características del sistema para visualizar el protector contra sobretensión recomendado.";[m
+[32m+[m
+[32m+[m[32m  elements.modelList.innerHTML = '<div class="empty-state"><h3>Sin recomendación</h3><p>Seleccione Sistema, Voltaje, Ubicación y condición de Imax para continuar.</p></div>';[m
+[32m+[m[32m  elements.detailContent.innerHTML = '<div class="empty-state"><h3>Sin selección</h3><p>Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.</p></div>';[m
+[32m+[m
+[32m+[m[32m  elements.heroTitle.textContent = "Sin selección";[m
+[32m+[m[32m  elements.heroSubtitle.textContent = "Seleccione las características del sistema para encontrar el protector contra sobretensión recomendado.";[m
+[32m+[m[32m  elements.heroImage.removeAttribute("src");[m
+[32m+[m[32m  elements.heroImage.style.display = "none";[m
+[32m+[m[32m  elements.heroFicha.style.display = "none";[m
+[32m+[m[32m  elements.heroWhatsapp.style.display = "none";[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction renderNoMatchState() {[m
+[32m+[m[32m  elements.initialState.style.display = "";[m
+[32m+[m[32m  elements.resultsCount.textContent = 0;[m
+[32m+[m[32m  elements.kpiFiltered.textContent = 0;[m
+[32m+[m[32m  elements.kpiVoltage.textContent = "-";[m
+[32m+[m[32m  elements.filterSummary.textContent = "No existe una recomendación en la Matriz de Decisión para la combinación seleccionada.";[m
+[32m+[m
+[32m+[m[32m  elements.modelList.innerHTML = '<div class="empty-state"><h3>Sin recomendación</h3><p>No existe una regla compatible en la Matriz de Decisión.</p></div>';[m
+[32m+[m[32m  elements.detailContent.innerHTML = '<div class="empty-state"><h3>Sin coincidencias</h3><p>No se encontró una configuración válida para esta combinación.</p></div>';[m
+[32m+[m
+[32m+[m[32m  elements.heroTitle.textContent = "Sin coincidencias";[m
+[32m+[m[32m  elements.heroSubtitle.textContent = "No existe recomendación fuera de la Matriz de Decisión.";[m
+[32m+[m[32m  elements.heroImage.removeAttribute("src");[m
+[32m+[m[32m  elements.heroImage.style.display = "none";[m
+[32m+[m[32m  elements.heroFicha.style.display = "none";[m
+[32m+[m[32m  elements.heroWhatsapp.style.display = "none";[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction openFicha(model) {[m
+[32m+[m[32m  const url = model && model["Ficha Técnica"];[m
+[32m+[m[32m  if (url) {[m
+[32m+[m[32m    window.open(url, "_blank", "noopener,noreferrer");[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction openWhatsApp(model) {[m
+[32m+[m[32m  if (!model) return;[m
+[32m+[m[32m  const message = `Hola, necesito cotizar el modelo ${safeText(model["Modelo"])} (${safeText(model["COD. LMY"])}).`;[m
+[32m+[m[32m  const url = `https://wa.me/593987750099?text=${encodeURIComponent(message)}`;[m
+[32m+[m[32m  window.open(url, "_blank", "noopener,noreferrer");[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction renderRecommendation(rule, model) {[m
+[32m+[m[32m  const alternativeSeries = getAlternativeSeries(rule);[m
+[32m+[m[32m  const alternativeCards = alternativeSeries.map((serie) => {[m
+[32m+[m[32m    const altModel = pickModelForSeries(rule, serie);[m
+[32m+[m[32m    return {[m
+[32m+[m[32m      serie,[m
+[32m+[m[32m      model: altModel[m
+[32m+[m[32m    };[m
+[32m+[m[32m  });[m
+[32m+[m
+[32m+[m[32m  currentResult = { rule, model };[m
+[32m+[m[32m  elements.initialState.style.display = "none";[m
+[32m+[m[32m  elements.resultsCount.textContent = alternativeSeries.length;[m
+[32m+[m[32m  elements.kpiFiltered.textContent = 1;[m
+[32m+[m[32m  updateKpiVoltage(model);[m
+[32m+[m[32m  elements.filterSummary.textContent = `Regla ${safeText(rule["ID"])} aplicada desde Matriz de Decisión.`;[m
+[32m+[m
+[32m+[m[32m  elements.modelList.innerHTML = `[m
+[32m+[m[32m    <article class="model-card active">[m
+[32m+[m[32m      <h4>Serie recomendada: ${safeText(rule["Serie Recomendada"])}</h4>[m
+[32m+[m[32m      <div class="model-meta">[m
+[32m+[m[32m        <span>ID Regla: ${safeText(rule["ID"])}</span>[m
+[32m+[m[32m        <span>Alternativas: ${alternativeSeries.length ? alternativeSeries.join(", ") : "Sin alternativas"}</span>[m
+[32m+[m[32m        <span>Imax: ${rule["¿Conoce Imax?"] === "Sí" ? safeText(rule["Imax solicitado"]) : "No especificado"}</span>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m    </article>[m
+[32m+[m[32m  `;[m
+[32m+[m
+[32m+[m[32m  elements.heroTitle.textContent = safeText(model["Modelo"]);[m
+[32m+[m[32m  elements.heroSubtitle.textContent = `${safeText(model["COD. LMY"])} · ${safeText(model["Tipo"])} · ${safeText(model["Voltaje"])}`;[m
+[32m+[m[32m  elements.heroImage.src = IMAGE_PLACEHOLDER;[m
+[32m+[m[32m  elements.heroImage.alt = safeText(model["Modelo"]);[m
+[32m+[m[32m  elements.heroImage.style.display = "";[m
+[32m+[m[32m  elements.heroFicha.style.display = "";[m
+[32m+[m[32m  elements.heroWhatsapp.style.display = "";[m
+ [m
+   elements.detailContent.innerHTML = `[m
+     <div class="detail-card">[m
+       <div class="detail-top">[m
+[31m-        <img src="${formatImage(model)}" alt="${model.modelo}" />[m
+[32m+[m[32m        <img data-role="recommended-image" src="${IMAGE_PLACEHOLDER}" alt="${safeText(model["Modelo"])}" />[m
+         <div>[m
+[31m-          <p class="hero-badge">Modelo destacado</p>[m
+[31m-          <h3>${model.modelo}</h3>[m
+[31m-          <p>${model.codigo}</p>[m
+[32m+[m[32m          <p class="hero-badge">Producto recomendado</p>[m
+[32m+[m[32m          <h3>${safeText(model["Modelo"])}</h3>[m
+[32m+[m[32m          <p>${safeText(model["COD. LMY"])}</p>[m
+           <div class="hero-actions">[m
+[31m-            <button class="primary-btn" data-action="ficha">Ver ficha técnica</button>[m
+[32m+[m[32m            <button class="primary-btn" data-action="ficha">Descargar ficha técnica</button>[m
+             <button class="secondary-btn" data-action="whatsapp">Cotizar por WhatsApp</button>[m
+           </div>[m
+         </div>[m
+       </div>[m
+       <div class="detail-grid">[m
+[31m-        <div class="detail-item"><span>Tipo</span><strong>${model.tipo}</strong></div>[m
+[31m-        <div class="detail-item"><span>Sistema</span><strong>${model.sistema}</strong></div>[m
+[31m-        <div class="detail-item"><span>Voltaje</span><strong>${model.voltaje}</strong></div>[m
+[31m-        <div class="detail-item"><span>MCOV</span><strong>${model.mcov}</strong></div>[m
+[31m-        <div class="detail-item"><span>VPR</span><strong>${model.vpr}</strong></div>[m
+[31m-        <div class="detail-item"><span>SCCR</span><strong>${model.sccr}</strong></div>[m
+[31m-        <div class="detail-item"><span>kA</span><strong>${model.ka}</strong></div>[m
+[31m-        <div class="detail-item"><span>NEMA</span><strong>${model.nema}</strong></div>[m
+[31m-        <div class="detail-item"><span>Precio</span><strong>${model.precio}</strong></div>[m
+[31m-        <div class="detail-item"><span>Inventario</span><strong>${model.inventario}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Serie</span><strong>${safeText(model["Serie"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Modelo</span><strong>${safeText(model["Modelo"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Tipo UL</span><strong>${safeText(model["Tipo"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Aplicación Recomendada</span><strong>${safeText(model["Aplicación Recomendada"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>MCOV</span><strong>${safeText(model["MCOV"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>VPR</span><strong>${safeText(model["VPR"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>In</span><strong>${safeText(model["In - Corriente Nominal de Descarga (kA)"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Imax</span><strong>${safeText(model["Imax - Corriente Máxima de Descarga (kA)"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>SCCR</span><strong>${safeText(model["SCCR"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Índice de Protección</span><strong>${safeText(model["Índice de protección"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>LED</span><strong>${safeText(model["LED de estado de protección"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Alarma</span><strong>${safeText(model["Alarma audible"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Contactos Secos</span><strong>${safeText(model["Contactos secos Forma C"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>EMI/RFI</span><strong>${safeText(model["Filtrado EMI/RFI (UL 1283)"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Precio</span><strong>${safeText(model["PVP"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Alternativas</span><strong>${alternativeSeries.length ? alternativeSeries.join(", ") : "Sin alternativas"}</strong></div>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m      <div class="detail-grid">[m
+[32m+[m[32m        <div class="detail-item"><span>Justificación</span><strong>${safeText(rule["Justificación"])}</strong></div>[m
+[32m+[m[32m        <div class="detail-item"><span>Observación</span><strong>${safeText(rule["Observación"])}</strong></div>[m
+       </div>[m
+     </div>[m
+[32m+[m[32m    ${alternativeCards.map((alt, index) => `[m
+[32m+[m[32m      <div class="detail-card">[m
+[32m+[m[32m        <div class="detail-top">[m
+[32m+[m[32m          <img data-role="alternative-image" data-alt-index="${index}" src="${IMAGE_PLACEHOLDER}" alt="${safeText(alt.model?.["Modelo"] || `Serie ${alt.serie}`)}" />[m
+[32m+[m[32m          <div>[m
+[32m+[m[32m            <p class="hero-badge">Alternativa de serie ${safeText(alt.serie)}</p>[m
+[32m+[m[32m            <h3>${safeText(alt.model?.["Modelo"] || `Serie ${alt.serie} sin modelo disponible`)}</h3>[m
+[32m+[m[32m            <p>${safeText(alt.model?.["COD. LMY"] || "Sin código")}</p>[m
+[32m+[m[32m            <div class="hero-actions">[m
+[32m+[m[32m              <button class="primary-btn" data-action="ficha-alt" data-alt-index="${index}" ${alt.model?.["Ficha Técnica"] ? "" : "disabled"}>Ver ficha técnica</button>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m          </div>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m        <div class="detail-grid">[m
+[32m+[m[32m          <div class="detail-item"><span>Serie</span><strong>${safeText(alt.serie)}</strong></div>[m
+[32m+[m[32m          <div class="detail-item"><span>Modelo</span><strong>${safeText(alt.model?.["Modelo"] || "No disponible")}</strong></div>[m
+[32m+[m[32m          <div class="detail-item"><span>Imax</span><strong>${safeText(alt.model?.["Imax - Corriente Máxima de Descarga (kA)"] || "No disponible")}</strong></div>[m
+[32m+[m[32m          <div class="detail-item"><span>MCOV</span><strong>${safeText(alt.model?.["MCOV"] || "No disponible")}</strong></div>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m    `).join("")}[m
+   `;[m
+ [m
+[31m-  elements.detailContent.querySelector('[data-action="ficha"]').addEventListener("click", () => openFicha(model));[m
+[31m-  elements.detailContent.querySelector('[data-action="whatsapp"]').addEventListener("click", () => openWhatsApp(model));[m
+[32m+[m[32m  const fichaBtn = elements.detailContent.querySelector('[data-action="ficha"]');[m
+[32m+[m[32m  const waBtn = elements.detailContent.querySelector('[data-action="whatsapp"]');[m
+[32m+[m[32m  fichaBtn.addEventListener("click", () => openFicha(model));[m
+[32m+[m[32m  waBtn.addEventListener("click", () => openWhatsApp(model));[m
+[32m+[m
+[32m+[m[32m  assignResolvedImage(elements.heroImage, model);[m
+[32m+[m[32m  assignResolvedImage(elements.detailContent.querySelector('[data-role="recommended-image"]'), model);[m
+[32m+[m
+[32m+[m[32m  elements.detailContent.querySelectorAll('[data-role="alternative-image"]').forEach((img) => {[m
+[32m+[m[32m    const index = Number(img.dataset.altIndex);[m
+[32m+[m[32m    const alt = alternativeCards[index];[m
+[32m+[m[32m    assignResolvedImage(img, alt?.model || null);[m
+[32m+[m[32m  });[m
+[32m+[m
+[32m+[m[32m  elements.detailContent.querySelectorAll('[data-action="ficha-alt"]').forEach((button) => {[m
+[32m+[m[32m    button.addEventListener("click", () => {[m
+[32m+[m[32m      const index = Number(button.dataset.altIndex);[m
+[32m+[m[32m      const alt = alternativeCards[index];[m
+[32m+[m[32m      if (alt?.model) {[m
+[32m+[m[32m        openFicha(alt.model);[m
+[32m+[m[32m      }[m
+[32m+[m[32m    });[m
+[32m+[m[32m  });[m
+ }[m
+ [m
+[31m-function updateKpis() {[m
+[31m-  elements.kpiTotal.textContent = state.models.length;[m
+[31m-  elements.kpiInventory.textContent = state.models.filter((model) => String(model.inventario).toLowerCase().includes("stock")).length;[m
+[31m-  const voltages = [...new Set(state.models.map((item) => item.voltaje))].filter(Boolean);[m
+[31m-  elements.kpiVoltage.textContent = voltages.length ? `${voltages[0]}` : "-";[m
+[32m+[m[32m/* 8. Eventos */[m
+[32m+[m[32mfunction handleSystemChange() {[m
+[32m+[m[32m  state.selection.sistema = elements.sistema.value;[m
+[32m+[m[32m  state.selection.voltaje = "";[m
+[32m+[m[32m  state.selection.conoceImax = "";[m
+[32m+[m[32m  state.selection.imax = "";[m
+[32m+[m[32m  elements.voltaje.value = "";[m
+[32m+[m[32m  elements.aplicacion.value = "";[m
+[32m+[m[32m  elements.serie.value = "";[m
+[32m+[m
+[32m+[m[32m  updateVoltageOptions();[m
+[32m+[m[32m  updateConoceImaxAvailability();[m
+[32m+[m[32m  updateImaxOptions();[m
+[32m+[m[32m  evaluateSelection();[m
+ }[m
+ [m
+[31m-function openFicha(model) {[m
+[31m-  if (model.ficha) {[m
+[31m-    window.open(model.ficha, "_blank", "noopener,noreferrer");[m
+[31m-  }[m
+[32m+[m[32mfunction handleVoltageChange() {[m
+[32m+[m[32m  state.selection.voltaje = elements.voltaje.value;[m
+[32m+[m[32m  state.selection.conoceImax = "";[m
+[32m+[m[32m  state.selection.imax = "";[m
+[32m+[m[32m  elements.aplicacion.value = "";[m
+[32m+[m[32m  elements.serie.value = "";[m
+[32m+[m
+[32m+[m[32m  updateConoceImaxAvailability();[m
+[32m+[m[32m  updateImaxOptions();[m
+[32m+[m[32m  evaluateSelection();[m
+ }[m
+ [m
+[31m-function openWhatsApp(model) {[m
+[31m-  const message = `Hola, necesito cotizar el modelo ${model.modelo} (${model.codigo}).`;[m
+[31m-  const url = `https://wa.me/593987750099?text=${encodeURIComponent(message)}`;[m
+[31m-  window.open(url, "_blank", "noopener,noreferrer");[m
+[32m+[m[32mfunction handleLocationChange() {[m
+[32m+[m[32m  state.selection.ubicacion = elements.tipo.value;[m
+[32m+[m[32m  state.selection.conoceImax = "";[m
+[32m+[m[32m  state.selection.imax = "";[m
+[32m+[m[32m  elements.aplicacion.value = "";[m
+[32m+[m[32m  elements.serie.value = "";[m
+[32m+[m
+[32m+[m[32m  updateConoceImaxAvailability();[m
+[32m+[m[32m  updateImaxOptions();[m
+[32m+[m[32m  evaluateSelection();[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction handleConoceImaxChange() {[m
+[32m+[m[32m  state.selection.conoceImax = elements.aplicacion.value;[m
+[32m+[m[32m  state.selection.imax = "";[m
+[32m+[m[32m  elements.serie.value = "";[m
+[32m+[m
+[32m+[m[32m  updateImaxOptions();[m
+[32m+[m[32m  evaluateSelection();[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction handleImaxChange() {[m
+[32m+[m[32m  state.selection.imax = elements.serie.value;[m
+[32m+[m[32m  evaluateSelection();[m
+ }[m
+ [m
+ function bindEvents() {[m
+[31m-  [elements.searchInput, elements.tipo, elements.sistema, elements.voltaje, elements.aplicacion, elements.serie].forEach((control) => {[m
+[31m-    control.addEventListener("input", renderModelList);[m
+[31m-    control.addEventListener("change", renderModelList);[m
+[31m-  });[m
+[32m+[m[32m  elements.tipo.addEventListener("change", handleLocationChange);[m
+[32m+[m[32m  elements.sistema.addEventListener("change", handleSystemChange);[m
+[32m+[m[32m  elements.voltaje.addEventListener("change", handleVoltageChange);[m
+[32m+[m[32m  elements.aplicacion.addEventListener("change", handleConoceImaxChange);[m
+[32m+[m[32m  elements.serie.addEventListener("change", handleImaxChange);[m
+ [m
+   elements.heroFicha.addEventListener("click", () => {[m
+[31m-    const model = state.filtered.find((item) => item.id === state.selectedId) || state.filtered[0];[m
+[31m-    if (model) openFicha(model);[m
+[32m+[m[32m    if (currentResult?.model) {[m
+[32m+[m[32m      openFicha(currentResult.model);[m
+[32m+[m[32m    }[m
+   });[m
+ [m
+   elements.heroWhatsapp.addEventListener("click", () => {[m
+[31m-    const model = state.filtered.find((item) => item.id === state.selectedId) || state.filtered[0];[m
+[31m-    if (model) openWhatsApp(model);[m
+[32m+[m[32m    if (currentResult?.model) {[m
+[32m+[m[32m      openWhatsApp(currentResult.model);[m
+[32m+[m[32m    }[m
+   });[m
+ }[m
+ [m
+[31m-function init() {[m
+[31m-  if (!state.models.length) {[m
+[31m-    elements.detailContent.innerHTML = '<div class="empty-state"><h3>Sin datos</h3><p>No se cargaron modelos desde modelos.json.</p></div>';[m
+[31m-    elements.modelList.innerHTML = '<div class="empty-state"><h3>Sin datos</h3><p>El archivo modelos.json no está disponible.</p></div>';[m
+[31m-    return;[m
+[31m-  }[m
+[32m+[m[32m/* 9. Inicializacion */[m
+[32m+[m[32masync function init() {[m
+[32m+[m[32m  try {[m
+[32m+[m[32m    const [modelsJson, rulesJson] = await Promise.all([[m
+[32m+[m[32m      loadJson("modelos.json"),[m
+[32m+[m[32m      loadJson("matrizDecision.json")[m
+[32m+[m[32m    ]);[m
+ [m
+[31m-  buildFilterOptions();[m
+[31m-  updateKpis();[m
+[31m-  bindEvents();[m
+[31m-  renderModelList();[m
+[32m+[m[32m    state.models = Array.isArray(modelsJson) ? modelsJson : [];[m
+[32m+[m[32m    state.rules = Array.isArray(rulesJson) ? normalizeRules(rulesJson) : [];[m
+[32m+[m[32m    buildModelIndexes();[m
+[32m+[m
+[32m+[m[32m    if (!state.models.length || !state.rules.length) {[m
+[32m+[m[32m      throw new Error("No se pudieron cargar los datos del configurador.");[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    setupFlowLabels();[m
+[32m+[m[32m    buildFlowControls();[m
+[32m+[m[32m    updateKpis();[m
+[32m+[m[32m    bindEvents();[m
+[32m+[m[32m    renderEmptyState();[m
+[32m+[m[32m  } catch (error) {[m
+[32m+[m[32m    console.error(error);[m
+[32m+[m[32m    elements.modelList.innerHTML = '<div class="empty-state"><h3>Sin datos</h3><p>No se pudieron leer modelos.json y matrizDecision.json.</p></div>';[m
+[32m+[m[32m    elements.detailContent.innerHTML = '<div class="empty-state"><h3>Error de lectura</h3><p>Verifique que los archivos JSON estén disponibles y en formato válido.</p></div>';[m
+[32m+[m[32m  }[m
+ }[m
+ [m
+ init();[m
