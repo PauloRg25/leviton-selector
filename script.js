@@ -11,7 +11,6 @@ const CONFIG = {
     "Tablero Secundario": "Tablero Secundario",
     "Circuito Ramal": "Circuito Ramal"
   },
-  alternativeFlags: ["R", "P", "B", "M", "X"],
   uiIds: {
     searchInput: "searchInput",
     searchButton: "searchButton",
@@ -457,12 +456,20 @@ function resolveModelForSeries(ruleRecord, seriesCode) {
 }
 
 function resolveAlternativeModels(ruleRecord) {
-  return CONFIG.alternativeFlags
-    .filter((seriesCode) => numericOrNull(ruleRecord[seriesCode]) === 1)
-    .map((seriesCode) => ({
-      seriesCode,
-      modelRecord: resolveModelForSeries(ruleRecord, seriesCode)
-    }));
+  const alternativeModels = [];
+
+  Object.keys(ruleRecord)
+    .filter((key) => /^[RPBMX]$/.test(String(key).trim()))
+    .forEach((seriesCode) => {
+      if (numericOrNull(ruleRecord[seriesCode]) === 1) {
+        alternativeModels.push({
+          seriesCode,
+          modelRecord: resolveModelForSeries(ruleRecord, seriesCode)
+        });
+      }
+    });
+
+  return alternativeModels;
 }
 
 function executeDecisionFlow() {
@@ -498,6 +505,7 @@ function executeDecisionFlow() {
 
   State.currentRule = ruleRecord;
   State.currentModel = recommendedModel;
+  State.alternativeModels = [];
   State.alternativeModels = resolveAlternativeModels(ruleRecord);
 
   renderRecommendation();
@@ -580,7 +588,9 @@ function renderAlternatives() {
 function renderRecommendation() {
   const ruleRecord = State.currentRule;
   const modelRecord = State.currentModel;
-  const alternativesMarkup = renderAlternatives();
+  const alternativesMarkup = State.alternativeModels.length
+    ? renderAlternatives()
+    : '<div class="empty-state"><h3>Sin alternativas</h3></div>';
   const alternativeSeries = State.alternativeModels.map((item) => item.seriesCode);
 
   State.ui.initialState.style.display = "none";
