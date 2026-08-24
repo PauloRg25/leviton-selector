@@ -23,10 +23,7 @@ const CONFIG = {
     modelList: "modelList",
     detailContent: "detailContent",
     filterSummary: "filterSummary",
-    kpiTotal: "kpiTotal",
-    kpiInventory: "kpiInventory",
-    kpiFiltered: "kpiFiltered",
-    kpiVoltage: "kpiVoltage",
+    resetSelectionBtn: "resetSelectionBtn",
     heroTitle: "heroTitle",
     heroSubtitle: "heroSubtitle",
     heroImage: "heroImage",
@@ -252,10 +249,7 @@ function getUiRefs() {
     modelList: document.getElementById(CONFIG.uiIds.modelList),
     detailContent: document.getElementById(CONFIG.uiIds.detailContent),
     filterSummary: document.getElementById(CONFIG.uiIds.filterSummary),
-    kpiTotal: document.getElementById(CONFIG.uiIds.kpiTotal),
-    kpiInventory: document.getElementById(CONFIG.uiIds.kpiInventory),
-    kpiFiltered: document.getElementById(CONFIG.uiIds.kpiFiltered),
-    kpiVoltage: document.getElementById(CONFIG.uiIds.kpiVoltage),
+    resetSelectionBtn: document.getElementById(CONFIG.uiIds.resetSelectionBtn),
     heroTitle: document.getElementById(CONFIG.uiIds.heroTitle),
     heroSubtitle: document.getElementById(CONFIG.uiIds.heroSubtitle),
     heroImage: document.getElementById(CONFIG.uiIds.heroImage),
@@ -515,14 +509,29 @@ function executeDecisionFlow() {
    7. RENDER
 ===================================================== */
 function renderKPIs() {
+  if (!State.ui) {
+    return;
+  }
+
+  const kpiRefs = [
+    State.ui.kpiTotal,
+    State.ui.kpiInventory,
+    State.ui.kpiFiltered,
+    State.ui.kpiVoltage
+  ];
+
+  if (!kpiRefs.some(Boolean)) {
+    return;
+  }
+
   const activeModels = State.models.filter((modelRecord) =>
     String(modelRecord.Estado || "").toLowerCase() === "activo"
   ).length;
 
-  State.ui.kpiTotal.textContent = String(State.models.length);
-  State.ui.kpiInventory.textContent = String(activeModels);
-  State.ui.kpiFiltered.textContent = State.currentModel ? "1" : "0";
-  State.ui.kpiVoltage.textContent = State.currentModel ? textOrDash(State.currentModel.Voltaje) : "-";
+  if (State.ui.kpiTotal) State.ui.kpiTotal.textContent = String(State.models.length);
+  if (State.ui.kpiInventory) State.ui.kpiInventory.textContent = String(activeModels);
+  if (State.ui.kpiFiltered) State.ui.kpiFiltered.textContent = State.currentModel ? "1" : "0";
+  if (State.ui.kpiVoltage) State.ui.kpiVoltage.textContent = State.currentModel ? textOrDash(State.currentModel.Voltaje) : "-";
 }
 
 function renderEmpty() {
@@ -618,19 +627,7 @@ function renderRecommendation() {
 
   State.ui.detailContent.innerHTML = `
     <div class="detail-card">
-      <div class="detail-top">
-        <img data-role="recommended-image" src="${CONFIG.placeholderImage}" alt="${textOrDash(modelRecord.Modelo)}" />
-        <div>
-          <p class="hero-badge">Producto recomendado</p>
-          <h3>${textOrDash(modelRecord.Modelo)}</h3>
-          <p>${textOrDash(modelRecord["COD. LMY"])}</p>
-          <div class="hero-actions">
-            <button class="primary-btn" data-action="recommended-sheet">Descargar ficha técnica</button>
-            <button class="secondary-btn" data-action="recommended-whatsapp">Cotizar por WhatsApp</button>
-          </div>
-        </div>
-      </div>
-      <div class="detail-grid">
+      <div class="detail-grid spec-grid">
         <div class="detail-item"><span>Serie</span><strong>${textOrDash(modelRecord.Serie)}</strong></div>
         <div class="detail-item"><span>Modelo</span><strong>${textOrDash(modelRecord.Modelo)}</strong></div>
         <div class="detail-item"><span>Tipo UL</span><strong>${textOrDash(modelRecord.Tipo)}</strong></div>
@@ -648,30 +645,13 @@ function renderRecommendation() {
         <div class="detail-item"><span>Precio</span><strong>${textOrDash(modelRecord.PVP)}</strong></div>
         <div class="detail-item"><span>Alternativas</span><strong>${alternativeSeries.length ? alternativeSeries.join(", ") : "Sin alternativas"}</strong></div>
       </div>
-      <div class="detail-grid">
-        <div class="detail-item"><span>Justificación</span><strong>${textOrDash(ruleRecord.Justificación)}</strong></div>
-        <div class="detail-item"><span>Observación</span><strong>${textOrDash(ruleRecord.Observación)}</strong></div>
+      <div class="detail-grid justification-grid">
+        <div class="detail-item detail-item-wide"><span>Justificación</span><strong>${textOrDash(ruleRecord.Justificación)}</strong></div>
+        <div class="detail-item detail-item-wide"><span>Observación</span><strong>${textOrDash(ruleRecord.Observación)}</strong></div>
       </div>
     </div>
     ${alternativesMarkup}
   `;
-
-  State.ui.detailContent
-    .querySelector('[data-action="recommended-sheet"]')
-    .addEventListener("click", () => {
-      const technicalSheetUrl = modelRecord["Ficha Técnica"];
-      if (technicalSheetUrl) {
-        window.open(technicalSheetUrl, "_blank", "noopener,noreferrer");
-      }
-    });
-
-  State.ui.detailContent
-    .querySelector('[data-action="recommended-whatsapp"]')
-    .addEventListener("click", () => {
-      const message = `Hola, necesito cotizar el modelo ${textOrDash(modelRecord.Modelo)} (${textOrDash(modelRecord["COD. LMY"])}).`;
-      const url = `https://wa.me/593987750099?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
 
   State.ui.detailContent
     .querySelectorAll('[data-action="alternative-sheet"]')
@@ -687,10 +667,6 @@ function renderRecommendation() {
     });
 
   applyImageWithFallback(State.ui.heroImage, modelRecord);
-  applyImageWithFallback(
-    State.ui.detailContent.querySelector('[data-role="recommended-image"]'),
-    modelRecord
-  );
 
   State.ui.detailContent
     .querySelectorAll('[data-role="alternative-image"]')
@@ -763,12 +739,33 @@ function onImaxChange() {
   executeDecisionFlow();
 }
 
+function resetSelectionState() {
+  State.filters.electricalSystem = "";
+  State.filters.voltageLevel = "";
+  State.filters.installationLocation = "";
+  State.filters.knowsImax = "";
+  State.filters.requestedImax = "";
+
+  State.ui.locationSelect.value = "";
+  State.ui.systemSelect.value = "";
+  State.ui.voltageSelect.value = "";
+  State.ui.knowsImaxSelect.value = "";
+  State.ui.imaxSelect.value = "";
+
+  refreshVoltageFilter();
+  refreshKnowsImaxFilterState();
+  refreshImaxFilter();
+  clearCurrentSelection();
+  renderEmpty();
+}
+
 function registerEvents() {
   State.ui.systemSelect.addEventListener("change", onSystemChange);
   State.ui.voltageSelect.addEventListener("change", onVoltageChange);
   State.ui.locationSelect.addEventListener("change", onLocationChange);
   State.ui.knowsImaxSelect.addEventListener("change", onKnowsImaxChange);
   State.ui.imaxSelect.addEventListener("change", onImaxChange);
+  State.ui.resetSelectionBtn.addEventListener("click", resetSelectionState);
 
   State.ui.heroFicha.addEventListener("click", () => {
     if (!State.currentModel) {
